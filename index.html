@@ -2,151 +2,304 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahmed Shabbir — Savant</title>
-<meta name="description" content="Building Savant — a super AI ecosystem. Agentic systems, multi-agent orchestration, AI-augmented engineering.">
+<meta name="description" content="Building Savant: a Context Knowledge Graph that gives AI agents deep, verifiable understanding of complex systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#f2f4f8;--muted:rgba(230,236,248,.74);--faint:rgba(230,236,248,.46);--line:rgba(255,255,255,.1);--mint:#9ff0d2;--violet:#c4b5fd;--sky:#7dd3fc}
+:root{color-scheme:dark;--ink:#f2f4f8;--muted:rgba(230,236,248,.62);--faint:rgba(230,236,248,.38);--line:rgba(230,236,248,.14);--mint:#9ff0d2;--sky:#a8c8ff;--violet:#c9b8ff;--amber:#f2c38b}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.8;background:linear-gradient(180deg,#0b1220 0,#05070c 520px);overflow-x:hidden}
-.glow{position:absolute;top:-220px;right:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(110,231,200,.14),rgba(167,139,250,.07) 45%,transparent 70%);filter:blur(30px);pointer-events:none}
-main{position:relative;max-width:920px;margin:0 auto;padding:clamp(72px,13vh,140px) 28px 56px}
-.eyebrow{display:flex;align-items:center;gap:16px;text-transform:uppercase;letter-spacing:.42em;font-size:.68rem;font-weight:400;color:var(--mint)}
-.eyebrow::after{content:"";height:1px;flex:0 0 72px;background:linear-gradient(90deg,rgba(159,240,210,.7),transparent)}
-h1{font-weight:200;font-size:clamp(3rem,9vw,6.2rem);line-height:1.02;letter-spacing:-.035em;margin:.45em 0 .35em}
-h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:300;background:linear-gradient(100deg,#fff,var(--mint) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tagline{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted);max-width:34em;margin:0}
-.hero{margin-top:56px;border:1px solid var(--line);border-radius:26px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));backdrop-filter:blur(14px)}
+body{margin:0;color:var(--ink);font-family:Inter,system-ui,sans-serif;background:radial-gradient(1100px 620px at 82% -8%,rgba(90,120,255,.20),transparent 60%),radial-gradient(900px 560px at -10% 34%,rgba(64,224,178,.10),transparent 55%),linear-gradient(180deg,#070a12,#0a0e18 46%,#070a12);overflow-x:hidden}
+.glow{position:absolute;top:-220px;right:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(159,240,210,.16),transparent 65%);filter:blur(12px);pointer-events:none}
+main{position:relative;max-width:920px;margin:0 auto;padding:64px 28px 72px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--faint)}
+.eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+h1{font-weight:200;font-size:clamp(3rem,9vw,5.6rem);line-height:1.02;letter-spacing:-.035em;margin:34px 0 10px}
+h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:300;background:linear-gradient(92deg,var(--mint),var(--sky) 58%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:300;line-height:1.65;color:var(--muted);max-width:42rem;margin:18px 0 0}
+.hero{margin-top:56px;border:1px solid var(--line);border-radius:22px;padding:10px 14px 4px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));box-shadow:0 40px 90px rgba(0,0,0,.42)}
 .hero svg,.visual svg{display:block;width:100%;height:auto}
 @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-.pulse{animation:pulse 3.6s ease-in-out infinite}.pulse2{animation:pulse 4.8s ease-in-out infinite;animation-delay:1.2s}.drift{animation:drift 7s ease-in-out infinite alternate}
-section{margin-top:clamp(84px,13vh,132px)}
-.label{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}.label span{font-size:.68rem;letter-spacing:.38em;text-transform:uppercase;color:var(--faint)}
-.label::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
-h2{font-weight:200;font-size:clamp(1.9rem,4.5vw,2.7rem);letter-spacing:-.02em;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{padding:30px 28px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));backdrop-filter:blur(14px);transition:transform .5s,border-color .5s,box-shadow .5s}
-.card:hover{transform:translateY(-4px);border-color:rgba(159,240,210,.35);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.num{font-size:.68rem;letter-spacing:.3em;color:var(--faint)}
-.card h3{font-weight:400;font-size:1.12rem;margin:14px 0 8px}.card p{margin:0;color:var(--muted);font-size:.96rem}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.pulse{animation:pulse 3.6s ease-in-out infinite}
+.drift{animation:drift 5.5s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.sweep{transform-box:view-box;transform-origin:210px 170px;animation:sweep 9s linear infinite}
+@keyframes ripple{0%{opacity:.65}100%{opacity:.06}}
+.ripple{animation:ripple 3.4s ease-out infinite}
+section{margin-top:84px}
+.label{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+.label span{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.28em;color:var(--mint)}
+.label h2{font-size:clamp(1.55rem,4vw,2.25rem);font-weight:250;letter-spacing:-.02em;margin:0}
+.label::after{content:"";height:1px;flex:1;align-self:center;background:linear-gradient(90deg,var(--line),transparent)}
+.split{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center}
 .split.rev>.visual{order:-1}
-.lede{font-size:1.12rem;color:var(--muted);margin:0 0 18px}.lede b{font-weight:400;color:var(--ink)}
-.points{list-style:none;margin:0;padding:0;color:var(--muted)}
-.points li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}.points li::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px rgba(159,240,210,.7);margin-top:.65em}
-.visual{border:1px solid var(--line);border-radius:24px;padding:18px;background:radial-gradient(420px 300px at 50% 40%,rgba(110,231,200,.07),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));backdrop-filter:blur(14px)}
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:24px 4px;border-bottom:1px solid var(--line);color:var(--muted)}
-.row b{font-weight:400;color:var(--ink)}.row i{font-style:normal;color:var(--mint);font-size:.8rem;letter-spacing:.2em;padding-top:.35em}
-.tags{display:flex;flex-wrap:wrap;gap:12px}.tag{padding:9px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.9rem;background:rgba(255,255,255,.03)}
-footer{margin-top:clamp(90px,14vh,140px);padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:.88rem;letter-spacing:.06em}
-@media(max-width:700px){.split{grid-template-columns:1fr}.split.rev>.visual{order:0}}
-@media(max-width:560px){.row{grid-template-columns:1fr;gap:4px}}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split.rev>.visual{order:0}main{padding:44px 20px 56px}}
+.lede{font-size:1.12rem;font-weight:300;line-height:1.78;color:var(--muted);margin:0}
+.lede b{color:var(--ink);font-weight:500}
+.points{list-style:none;padding:0;margin:24px 0 0}
+.points li{display:flex;gap:18px;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted);font-weight:300;line-height:1.55}
+.points li b{color:var(--ink);font-weight:500;white-space:nowrap}
+.points li span{text-align:right}
+.visual{border:1px solid var(--line);border-radius:20px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.006));box-shadow:0 30px 70px rgba(0,0,0,.36)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.card .num{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.26em;color:var(--mint)}
+.card h3{font-weight:400;font-size:1.05rem;margin:12px 0 8px}
+.card p{color:var(--muted);font-weight:300;line-height:1.65;margin:0;font-size:.95rem}
+.rows{margin-top:8px}
+.row{display:flex;gap:22px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .k{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.24em;color:var(--mint);min-width:118px}
+.row p{margin:0;color:var(--muted);font-weight:300;line-height:1.65}
+.row b{color:var(--ink);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.86rem;font-weight:300;color:var(--muted);background:rgba(255,255,255,.025)}
+footer{margin-top:96px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
 </style>
 </head>
 <body>
-<main>
 <div class="glow"></div>
+<main>
 <header>
-<p class="eyebrow">Savant · Agentic Systems</p>
-<h1>Ahmed Shabbir<br><em>Savant</em></h1>
-<p class="tagline">Building Savant — a super AI ecosystem. Agentic systems, multi-agent orchestration, AI-augmented engineering.</p>
-<div class="hero" role="img" aria-label="Abstract constellation of glowing agent nodes connected by delicate lines">
-<svg viewBox="0 0 900 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-<defs><radialGradient id="core"><stop offset="0%" stop-color="#d9fff1"/><stop offset="45%" stop-color="#6ee7c8"/><stop offset="100%" stop-color="#6ee7c8" stop-opacity="0"/></radialGradient><linearGradient id="wire" x1="0" y1="0" x2="900" y2="360"><stop stop-color="#6ee7c8" stop-opacity=".55"/><stop offset=".55" stop-color="#7dd3fc" stop-opacity=".3"/><stop offset="1" stop-color="#c4b5fd" stop-opacity=".55"/></linearGradient></defs>
-<g stroke="url(#wire)" stroke-width="1">
-<path d="M110 260 L250 150 L450 185 L640 95 L800 190"/><path d="M110 260 L330 300 L450 185 L590 285 L800 190"/><path d="M250 150 L420 70 L640 95"/><path d="M420 70 L450 185 L590 285"/><path d="M180 90 L250 150 L330 300"/><path d="M640 95 L730 285 L590 285"/><path d="M180 90 L420 70"/><path d="M110 260 L180 90"/><path d="M800 190 L730 285"/>
-</g>
-<circle cx="450" cy="185" r="58" fill="url(#core)" opacity=".5" class="pulse"/>
-<g class="drift">
-<circle cx="450" cy="185" r="11" fill="#eafff6"/><circle cx="450" cy="185" r="22" stroke="#9ff0d2" stroke-opacity=".5"/>
-<circle cx="250" cy="150" r="7" fill="#9ff0d2" class="pulse"/><circle cx="640" cy="95" r="8" fill="#c4b5fd" class="pulse2"/><circle cx="110" cy="260" r="5" fill="#7dd3fc"/><circle cx="800" cy="190" r="6" fill="#9ff0d2" class="pulse"/><circle cx="420" cy="70" r="5" fill="#e6edf8"/><circle cx="330" cy="300" r="5" fill="#c4b5fd"/><circle cx="590" cy="285" r="6" fill="#7dd3fc" class="pulse2"/><circle cx="180" cy="90" r="4" fill="#9ff0d2"/><circle cx="730" cy="285" r="4" fill="#e6edf8"/>
-</g>
-<g fill="rgba(230,236,248,.55)" font-family="Inter,sans-serif" font-size="12" letter-spacing="3"><text x="414" y="232">SAVANT</text><text x="216" y="132">SANCTUM</text><text x="596" y="76">COLOSSEUM</text><text x="548" y="316">FORGE</text><text x="752" y="172">GATEWAY</text></g>
+<div class="eyebrow">New York · Agentic Systems</div>
+<h1>Ahmed <em>Shabbir</em></h1>
+<p class="tagline">Building <b style="color:var(--ink);font-weight:500">Savant</b> — a Context Knowledge Graph that gives AI agents deep, verifiable understanding of complex systems.</p>
+<div class="hero" role="img" aria-label="A delicate knowledge graph of connected nodes">
+<svg viewBox="0 0 880 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="rgba(168,200,255,.28)" stroke-width="1"><path d="M440 150 L180 72 M440 150 L300 238 M440 150 L590 58 M440 150 L716 196 M440 150 L640 252 M180 72 L300 238 M590 58 L716 196 M300 238 L640 252 M180 72 L92 178 M716 196 L796 96"/></g>
+<g class="drift"><circle cx="440" cy="150" r="34" fill="rgba(159,240,210,.10)" stroke="rgba(159,240,210,.65)"/><circle cx="440" cy="150" r="5" fill="#9ff0d2" class="pulse"/></g>
+<g fill="#0b0e17" stroke-width="1.2"><circle cx="180" cy="72" r="17" stroke="rgba(168,200,255,.8)"/><circle cx="300" cy="238" r="13" stroke="rgba(201,184,255,.8)"/><circle cx="590" cy="58" r="15" stroke="rgba(159,240,210,.8)"/><circle cx="716" cy="196" r="18" stroke="rgba(168,200,255,.8)"/><circle cx="640" cy="252" r="11" stroke="rgba(242,195,139,.85)"/><circle cx="92" cy="178" r="10" stroke="rgba(201,184,255,.75)"/><circle cx="796" cy="96" r="11" stroke="rgba(159,240,210,.75)"/></g>
+<g fill="rgba(230,236,248,.75)"><circle cx="180" cy="72" r="3"/><circle cx="300" cy="238" r="3"/><circle cx="590" cy="58" r="3"/><circle cx="716" cy="196" r="3"/><circle cx="640" cy="252" r="2.6"/><circle cx="92" cy="178" r="2.6"/><circle cx="796" cy="96" r="2.6"/></g>
+<g font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="2.4" fill="rgba(230,236,248,.58)" text-anchor="middle"><text x="440" y="204">CONTEXT</text><text x="180" y="42">CODE</text><text x="590" y="30">APIS</text><text x="716" y="238">SYSTEMS</text><text x="300" y="274">DECISIONS</text></g>
 </svg>
 </div>
 </header>
+
 <section>
 <div class="label"><span>01</span><h2>Savant</h2></div>
+<p class="lede">Savant is an agentic platform built around one idea: <b>agents should understand before they act</b>. It builds a living Context Knowledge Graph of a system — code, APIs, decisions, and history — then lets governed agents reason, build, and deliver on top of it.</p>
 <div class="grid">
-<article class="card"><div class="num">I</div><h3>Sanctum / Olympus</h3><p>A single control plane — design pipelines, attach to a workspace, start, stop, or restart workers. Zero terminal.</p></article>
-<article class="card"><div class="num">II</div><h3>Colosseum</h3><p>Rust worker engine and pipeline orchestrator. A view-only TUI, with full stats in Sanctum.</p></article>
-<article class="card"><div class="num">III</div><h3>Savant Server</h3><p>Flask + MCP backend at the heart of the ecosystem.</p></article>
-<article class="card"><div class="num">IV</div><h3>Forge &amp; Gateway</h3><p>Agent creation, routing, and integration.</p></article>
+<div class="card"><div class="num">01</div><h3>Sanctum</h3><p>The control plane. Workspaces, governance, and citation fact-gating — zero citations, zero output.</p></div>
+<div class="card"><div class="num">02</div><h3>Colosseum</h3><p>Agentic coding pipelines. Tasks claimed into isolated worktrees, validated fail-closed, delivered as merge requests.</p></div>
+<div class="card"><div class="num">03</div><h3>Forge</h3><p>Delivery planning. Squad capacity, sprints, and PRDs that stay connected to the code they describe.</p></div>
+<div class="card"><div class="num">04</div><h3>Athena</h3><p>The copilot. Grounded answers and story grooming, drawn from the graph — never from thin air.</p></div>
+<div class="card"><div class="num">05</div><h3>MCP surface</h3><p>Five MCP servers, ~76 tools. Every project API listed, analyzed, and available to agents.</p></div>
+<div class="card"><div class="num">06</div><h3>Skill System</h3><p>Versioned, verified skills composed into agents, carried by Tool Belt plugins.</p></div>
 </div>
 </section>
+
 <section>
 <div class="label"><span>02</span><h2>Context Knowledge Graph</h2></div>
 <div class="split">
 <div>
-<p class="lede"><b>Savant's living memory.</b> Entities, relationships, and context — linked as a graph that agents traverse, not a pile of documents they guess from.</p>
-<ul class="points"><li>Grounded retrieval — answers trace back to linked context.</li><li>No hallucinated context: what isn't in the graph, agents don't invent.</li><li>Every agent shares the same truth, so the swarm stays coherent.</li></ul>
+<p class="lede">Not a vector store with a new name. The graph is built <b>deterministically from the AST</b> — entities, relationships, and invariants extracted from real code, so retrieval is grounded and every answer can cite its source.</p>
+<ul class="points">
+<li><b>AST-deterministic</b><span>parsed, not guessed</span></li>
+<li><b>GraphRAG</b><span>retrieval over relationships</span></li>
+<li><b>Citation-gated</b><span>zero citations = zero output</span></li>
+<li><b>Cross-repo</b><span>dependencies &amp; blast radius</span></li>
+</ul>
 </div>
-<div class="visual" role="img" aria-label="Knowledge graph of linked entities">
+<div class="visual" role="img" aria-label="Facts flowing into a central knowledge graph">
 <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g stroke="rgba(159,240,210,.35)"><path d="M210 170 L90 80 M210 170 L330 70 M210 170 L80 250 M210 170 L340 255 M90 80 L330 70 M90 80 L80 250 M330 70 L340 255 M80 250 L340 255 M210 170 L210 45 M210 170 L205 300"/></g>
-<circle cx="210" cy="170" r="42" fill="rgba(110,231,200,.12)" class="pulse"/><circle cx="210" cy="170" r="13" fill="#eafff6"/>
-<circle cx="90" cy="80" r="8" fill="#9ff0d2"/><circle cx="330" cy="70" r="8" fill="#c4b5fd" class="pulse2"/><circle cx="80" cy="250" r="7" fill="#7dd3fc"/><circle cx="340" cy="255" r="7" fill="#9ff0d2"/><circle cx="210" cy="45" r="5" fill="#e6edf8"/><circle cx="205" cy="300" r="5" fill="#c4b5fd"/>
-<g fill="rgba(230,236,248,.6)" font-family="Inter,sans-serif" font-size="11" letter-spacing="2"><text x="182" y="205">CONTEXT</text><text x="58" y="58">ENTITY</text><text x="292" y="48">RELATION</text><text x="42" y="282">SOURCE</text><text x="306" y="287">AGENT</text></g>
+<g stroke="rgba(168,200,255,.3)"><path d="M70 60 L210 170 M350 56 L210 170 M62 276 L210 170 M356 282 L210 170 M210 34 L210 170"/></g>
+<circle cx="210" cy="170" r="58" fill="rgba(159,240,210,.07)" stroke="rgba(159,240,210,.55)"/><circle cx="210" cy="170" r="38" fill="none" stroke="rgba(159,240,210,.28)" stroke-dasharray="3 6"/><circle cx="210" cy="170" r="5" fill="#9ff0d2" class="pulse"/>
+<g fill="#0b0e17" stroke-width="1.2"><circle cx="70" cy="60" r="15" stroke="rgba(168,200,255,.85)"/><circle cx="350" cy="56" r="15" stroke="rgba(201,184,255,.85)"/><circle cx="62" cy="276" r="15" stroke="rgba(242,195,139,.9)"/><circle cx="356" cy="282" r="15" stroke="rgba(159,240,210,.85)"/><circle cx="210" cy="34" r="12" stroke="rgba(168,200,255,.8)"/></g>
+<g font-family="JetBrains Mono,monospace" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="70" y="32">CODE</text><text x="350" y="28">APIS</text><text x="62" y="314">HISTORY</text><text x="356" y="320">CONFIG</text><text x="210" y="246">GRAPH</text></g>
 </svg>
 </div>
 </div>
 </section>
+
 <section>
 <div class="label"><span>03</span><h2>Skill Builder</h2></div>
 <div class="split rev">
 <div>
-<p class="lede"><b>Build, test, and ship agent skills.</b> Reusable capabilities, composed into agents like instruments into an ensemble.</p>
-<ul class="points"><li>Reusable skills composed into agents — write once, orchestrate everywhere.</li><li>Versioned and verified, shipped as trusted work packages.</li><li>Tested before they ever touch a live pipeline.</li></ul>
+<p class="lede">Expertise, packaged. Skill Builder turns verified knowledge into <b>versioned skills</b> that compose into agents — each one scoped, testable, and carrying its own evidence.</p>
+<ul class="points">
+<li><b>Verified</b><span>grounded in the graph</span></li>
+<li><b>Versioned</b><span>evolves with the system</span></li>
+<li><b>Composable</b><span>personas &amp; abilities resolved</span></li>
+<li><b>Tool Belt</b><span>plugins carry capability</span></li>
+</ul>
 </div>
-<div class="visual" role="img" aria-label="Stacked glowing skill blocks composing into an agent">
+<div class="visual" role="img" aria-label="Knowledge crystallizing into a skill">
 <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g stroke="rgba(196,181,253,.45)" fill="rgba(255,255,255,.03)">
-<rect x="110" y="248" width="200" height="46" rx="14"/><rect x="130" y="192" width="160" height="46" rx="14"/><rect x="150" y="136" width="120" height="46" rx="14"/></g>
-<circle cx="210" cy="82" r="34" fill="rgba(196,181,253,.14)" class="pulse"/><circle cx="210" cy="82" r="10" fill="#f3efff"/>
-<path d="M210 92 L210 136 M210 182 L210 192 M210 238 L210 248" stroke="rgba(159,240,210,.6)"/>
-<g fill="rgba(230,236,248,.65)" font-family="Inter,sans-serif" font-size="11" letter-spacing="3" text-anchor="middle"><text x="210" y="52">AGENT</text><text x="210" y="164">SKILL</text><text x="210" y="220">SKILL</text><text x="210" y="276">WORK PACKAGE</text></g>
+<g stroke="rgba(201,184,255,.32)"><path d="M86 170 L210 170 M210 170 L334 92 M210 170 L334 170 M210 170 L334 248"/></g>
+<g class="drift"><path d="M210 104 L262 170 L210 236 L158 170 Z" fill="rgba(201,184,255,.09)" stroke="rgba(201,184,255,.7)"/><path d="M210 132 L238 170 L210 208 L182 170 Z" fill="none" stroke="rgba(201,184,255,.4)"/></g>
+<circle cx="210" cy="170" r="4.5" fill="#c9b8ff" class="pulse"/>
+<g fill="#0b0e17" stroke-width="1.2"><circle cx="86" cy="170" r="16" stroke="rgba(159,240,210,.85)"/><circle cx="334" cy="92" r="13" stroke="rgba(168,200,255,.85)"/><circle cx="334" cy="170" r="13" stroke="rgba(159,240,210,.85)"/><circle cx="334" cy="248" r="13" stroke="rgba(242,195,139,.9)"/></g>
+<g font-family="JetBrains Mono,monospace" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="86" y="212">GRAPH</text><text x="210" y="272">SKILL</text><text x="334" y="66">SCOPE</text><text x="334" y="206">EVIDENCE</text><text x="334" y="284">TESTS</text></g>
 </svg>
 </div>
 </div>
 </section>
+
 <section>
 <div class="label"><span>04</span><h2>Plugin Agentic Setup</h2></div>
 <div class="split">
 <div>
-<p class="lede"><b>Plug-and-play plugins</b> that extend agents with tools via MCP — drop-in capabilities, no rewiring.</p>
-<ul class="points"><li>Drop-in capabilities attached to any agent in the ecosystem.</li><li>Orchestrated from Sanctum, executed in Colosseum.</li><li>Tools arrive through MCP — GitLab, Jira, and internal systems.</li></ul>
+<p class="lede">Drop Savant into the tools agents already use. A <b>plugin-first setup</b> wires the graph, skills, and guardrails into your agent environment — five MCP servers, ~76 tools, no migration.</p>
+<ul class="points">
+<li><b>Workspace</b><span>projects &amp; tasks</span></li>
+<li><b>Abilities</b><span>skills on demand</span></li>
+<li><b>Context</b><span>the graph, queryable</span></li>
+<li><b>Knowledge</b><span>decisions preserved</span></li>
+<li><b>Reminders</b><span>agents that follow up</span></li>
+</ul>
 </div>
-<div class="visual" role="img" aria-label="Central agent hub with plugin spokes">
+<div class="visual" role="img" aria-label="A plugin connecting an agent to the graph">
 <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="210" cy="170" r="96" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 7"/>
-<g stroke="rgba(125,211,252,.4)"><path d="M210 170 L210 74 M210 170 L306 170 M210 170 L210 266 M210 170 L114 170 M210 170 L278 102 M210 170 L142 238"/></g>
-<circle cx="210" cy="170" r="40" fill="rgba(125,211,252,.12)" class="pulse"/><circle cx="210" cy="170" r="12" fill="#eaf7ff"/>
-<g fill="#0b1220" stroke="rgba(159,240,210,.55)"><circle cx="210" cy="74" r="17"/><circle cx="306" cy="170" r="17"/><circle cx="210" cy="266" r="17"/><circle cx="114" cy="170" r="17"/><circle cx="278" cy="102" r="14"/><circle cx="142" cy="238" r="14"/></g>
-<g fill="#9ff0d2" font-family="Inter,sans-serif" font-size="13" text-anchor="middle"><text x="210" y="79">+</text><text x="306" y="175">+</text><text x="210" y="271">+</text><text x="114" y="175">+</text><text x="278" y="107">+</text><text x="142" y="243">+</text></g>
-<g fill="rgba(230,236,248,.6)" font-family="Inter,sans-serif" font-size="11" letter-spacing="3" text-anchor="middle"><text x="210" y="205">MCP</text><text x="210" y="40">PLUGIN</text><text x="210" y="312">PLUGIN</text></g>
+<g stroke="rgba(159,240,210,.32)"><path d="M104 170 L178 170 M242 170 L316 170" stroke-dasharray="2 7"/></g>
+<rect x="58" y="124" width="92" height="92" rx="20" fill="rgba(168,200,255,.07)" stroke="rgba(168,200,255,.65)"/><rect x="270" y="124" width="92" height="92" rx="20" fill="rgba(159,240,210,.07)" stroke="rgba(159,240,210,.65)"/>
+<g class="drift"><path d="M210 128 L246 170 L210 212 L174 170 Z" fill="rgba(242,195,139,.10)" stroke="rgba(242,195,139,.8)"/></g>
+<circle cx="210" cy="170" r="4.5" fill="#f2c38b" class="pulse"/>
+<g font-family="JetBrains Mono,monospace" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.62)" text-anchor="middle"><text x="104" y="176">AGENT</text><text x="210" y="244">PLUGIN</text><text x="316" y="176">SAVANT</text></g>
 </svg>
 </div>
 </div>
 </section>
+
 <section>
-<div class="label"><span>05</span><h2>Agentic accomplishments</h2></div>
-<div class="rows">
-<div class="row"><i>01</i><div>A <b>multi-agent ecosystem</b> with a single control plane for pipeline design and worker lifecycle.</div></div>
-<div class="row"><i>02</i><div><b>Work-package driven</b> agent execution, verified read-only.</div></div>
-<div class="row"><i>03</i><div><b>MCP servers and tooling</b> for GitLab, Jira, and internal systems.</div></div>
-<div class="row"><i>04</i><div><b>AI-augmented development</b> workflows, AI-assisted debugging, and prompt engineering.</div></div>
-<div class="row"><i>05</i><div><b>20+ years</b> of software engineering — SVP Engineering.</div></div>
+<div class="label"><span>05</span><h2>Endpoint Scanning for Security</h2></div>
+<div class="split rev">
+<div>
+<p class="lede"><b>No blind spots.</b> Savant agents continuously scan every endpoint — devices, services, APIs, and exposed surfaces — for vulnerabilities, misconfigurations, leaked credentials and secrets, open ports, and outdated software.</p>
+<ul class="points">
+<li><b>Continuous</b><span>agent-driven, not point-in-time</span></li>
+<li><b>Into the graph</b><span>findings tied to assets &amp; owners</span></li>
+<li><b>Risk-ranked</b><span>worst exposure surfaces first</span></li>
+<li><b>Remediation</b><span>verified work packages, checked closed</span></li>
+</ul>
+<div class="tags" style="margin-top:22px"><span class="tag">Vulnerabilities</span><span class="tag">Misconfigurations</span><span class="tag">Leaked secrets</span><span class="tag">Open ports</span><span class="tag">Outdated software</span></div>
+</div>
+<div class="visual" role="img" aria-label="A Savant agent sweeping across endpoint nodes, flagging an exposed surface">
+<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="scanGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#9ff0d2" stop-opacity=".32"/><stop offset="100%" stop-color="#9ff0d2" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke="rgba(159,240,210,.18)"><circle cx="210" cy="170" r="54"/><circle cx="210" cy="170" r="98" stroke-dasharray="3 7"/><circle cx="210" cy="170" r="140"/></g>
+<g stroke="rgba(168,200,255,.24)"><path d="M210 170 L92 84 M210 170 L332 70 M210 170 L358 216 M210 170 L98 264 M210 170 L214 306"/></g>
+<g class="sweep"><path d="M210 170 L210 30 A140 140 0 0 1 309 71 Z" fill="url(#scanGlow)"/><path d="M210 170 L210 30" stroke="rgba(159,240,210,.85)" stroke-width="1.2"/></g>
+<circle cx="210" cy="170" r="27" fill="rgba(159,240,210,.12)" stroke="rgba(159,240,210,.7)"/><circle cx="210" cy="170" r="4.5" fill="#9ff0d2" class="pulse"/>
+<g fill="#0b0e17" stroke-width="1.2"><circle cx="92" cy="84" r="15" stroke="rgba(168,200,255,.85)"/><circle cx="332" cy="70" r="16" stroke="rgba(242,195,139,.95)"/><circle cx="358" cy="216" r="14" stroke="rgba(201,184,255,.85)"/><circle cx="98" cy="264" r="14" stroke="rgba(159,240,210,.85)"/><circle cx="214" cy="306" r="12" stroke="rgba(168,200,255,.8)"/></g>
+<circle cx="332" cy="70" r="25" fill="none" stroke="rgba(242,195,139,.55)" class="ripple"/>
+<g fill="rgba(230,236,248,.78)"><circle cx="92" cy="84" r="3"/><circle cx="358" cy="216" r="3"/><circle cx="98" cy="264" r="3"/><circle cx="214" cy="306" r="2.6"/></g>
+<circle cx="332" cy="70" r="3.4" fill="#f2c38b" class="pulse"/>
+<g font-family="JetBrains Mono,monospace" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="92" y="54">DEVICE</text><text x="332" y="38">EXPOSED API</text><text x="358" y="254">SERVICE</text><text x="98" y="302">OPEN PORT</text><text x="210" y="176" fill="rgba(230,236,248,.85)">AGENT</text></g>
+</svg>
+</div>
 </div>
 </section>
+
 <section>
-<div class="label"><span>06</span><h2>Focus</h2></div>
-<div class="tags"><span class="tag">Multi-agent orchestration</span><span class="tag">Context knowledge graphs</span><span class="tag">Agent skills</span><span class="tag">MCP tooling</span><span class="tag">AI-augmented software development</span><span class="tag">Engineering leadership at scale</span></div>
+<div class="label"><span>06</span><h2>MCP Flow — Code to Pen Test</h2></div>
+<div class="split">
+<div>
+<p class="lede">Every code project is scanned, its APIs <b>catalogued and analyzed</b>, then exposed through MCP — where AI agents probe those APIs for vulnerabilities. The endpoint scan becomes <b>continuous automated pen testing</b>.</p>
+<ul class="points">
+<li><b>All projects</b><span>every API listed, none overlooked</span></li>
+<li><b>Analyzed</b><span>surface, auth &amp; risk first</span></li>
+<li><b>Available in MCP</b><span>agents call &amp; test directly</span></li>
+<li><b>Pen test</b><span>continuous, findings into the graph</span></li>
+</ul>
+</div>
+<div class="visual" role="img" aria-label="Flow from code projects through listed, analyzed, MCP-available APIs to AI agent vulnerability testing and pen test">
+<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M72 36 L72 304" stroke="rgba(168,200,255,.3)" stroke-dasharray="2 6"/>
+<g fill="#0b0e17" stroke-width="1.2"><circle cx="72" cy="36" r="13" stroke="rgba(168,200,255,.85)"/><circle cx="72" cy="90" r="13" stroke="rgba(168,200,255,.85)"/><circle cx="72" cy="144" r="13" stroke="rgba(201,184,255,.9)"/><circle cx="72" cy="198" r="14" stroke="rgba(159,240,210,.9)"/><circle cx="72" cy="252" r="13" stroke="rgba(242,195,139,.95)"/><circle cx="72" cy="304" r="14" stroke="rgba(159,240,210,.95)"/></g>
+<g fill="rgba(230,236,248,.8)"><circle cx="72" cy="36" r="3"/><circle cx="72" cy="90" r="3"/><circle cx="72" cy="144" r="3"/><circle cx="72" cy="198" r="3.2" fill="#9ff0d2"/><circle cx="72" cy="252" r="3" fill="#f2c38b"/><circle cx="72" cy="304" r="3.2" fill="#9ff0d2"/></g>
+<circle r="4" fill="#9ff0d2" class="pulse"><animateMotion dur="6s" repeatCount="indefinite" path="M72 36 L72 304"/></circle>
+<g font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="2.4" fill="rgba(230,236,248,.82)"><text x="104" y="41">CODE PROJECTS</text><text x="104" y="95">APIS LISTED</text><text x="104" y="149">ANALYZED</text><text x="104" y="203">AVAILABLE IN MCP</text><text x="104" y="257">AI AGENT VULN TESTING</text><text x="104" y="309">PEN TEST</text></g>
+<g font-family="Inter,sans-serif" font-size="11" font-weight="300" fill="rgba(230,236,248,.45)"><text x="104" y="57">every project scanned</text><text x="104" y="111">catalogued, none missed</text><text x="104" y="165">surface, auth &amp; risk</text><text x="104" y="219">agents can call them</text><text x="104" y="273">probing for vulnerabilities</text><text x="104" y="325">continuous, automated</text></g>
+</svg>
+</div>
+</div>
 </section>
-<footer><span>Ahmed Shabbir · New York</span><span>Savant</span></footer>
+
+<section>
+<div class="label"><span>07</span><h2>Cross-Repo Dependencies</h2></div>
+<div class="split rev">
+<div>
+<p class="lede">Savant maps dependencies <b>across all your repos</b> — who calls whom, which APIs and libraries are shared, and exactly what breaks when something changes.</p>
+<ul class="points">
+<li><b>Who calls whom</b><span>across repo boundaries</span></li>
+<li><b>Shared surface</b><span>APIs &amp; libraries, every consumer</span></li>
+<li><b>Blast radius</b><span>computed before you ship</span></li>
+<li><b>In the graph</b><span>impact you can see</span></li>
+</ul>
+</div>
+<div class="visual" role="img" aria-label="Repositories connected through a shared API, with the blast radius of a change rippling outward">
+<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="rgba(242,195,139,.35)"><circle cx="210" cy="170" r="62" class="ripple"/><circle cx="210" cy="170" r="104" stroke-dasharray="3 7"/><circle cx="210" cy="170" r="142" stroke="rgba(168,200,255,.16)"/></g>
+<g stroke="rgba(168,200,255,.3)"><path d="M210 170 L84 78 M210 170 L336 74 M210 170 L352 238 M210 170 L88 262 M210 170 L210 300 M84 78 L336 74 M88 262 L352 238"/></g>
+<circle cx="210" cy="170" r="30" fill="rgba(242,195,139,.10)" stroke="rgba(242,195,139,.8)"/><circle cx="210" cy="170" r="4.5" fill="#f2c38b" class="pulse"/>
+<g fill="#0b0e17" stroke-width="1.2"><circle cx="84" cy="78" r="17" stroke="rgba(168,200,255,.85)"/><circle cx="336" cy="74" r="17" stroke="rgba(159,240,210,.85)"/><circle cx="352" cy="238" r="15" stroke="rgba(201,184,255,.85)"/><circle cx="88" cy="262" r="15" stroke="rgba(168,200,255,.85)"/><circle cx="210" cy="300" r="13" stroke="rgba(159,240,210,.8)"/></g>
+<g fill="rgba(230,236,248,.78)"><circle cx="84" cy="78" r="3"/><circle cx="336" cy="74" r="3"/><circle cx="352" cy="238" r="3"/><circle cx="88" cy="262" r="3"/><circle cx="210" cy="300" r="2.6"/></g>
+<g font-family="JetBrains Mono,monospace" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="84" y="46">WEB REPO</text><text x="336" y="42">MOBILE</text><text x="352" y="276">WORKER</text><text x="88" y="300">DATA</text><text x="210" y="176" fill="rgba(230,236,248,.88)">SHARED API</text><text x="210" y="22">BLAST RADIUS</text></g>
+</svg>
+</div>
+</div>
+</section>
+
+<section>
+<div class="label"><span>08</span><h2>Institutional Knowledge</h2></div>
+<div class="split">
+<div>
+<p class="lede">Capture what your team knows <b>before it walks out the door</b>. Decisions, context, and tribal knowledge — preserved in the Context Knowledge Graph, queryable by agents and people alike.</p>
+<ul class="points">
+<li><b>Decisions</b><span>why, not just how</span></li>
+<li><b>Tribal knowledge</b><span>explicit &amp; searchable</span></li>
+<li><b>Isolated → global</b><span>knowledge pipeline</span></li>
+<li><b>Survives turnover</b><span>reorgs &amp; time, too</span></li>
+</ul>
+</div>
+<div class="visual" role="img" aria-label="Decisions, context, and tribal knowledge preserved in the graph for agents and people">
+<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="rgba(201,184,255,.3)"><path d="M78 62 L210 170 M78 170 L210 170 M78 278 L210 170 M210 170 L342 104 M210 170 L342 236"/></g>
+<circle cx="210" cy="170" r="52" fill="rgba(201,184,255,.08)" stroke="rgba(201,184,255,.6)"/><circle cx="210" cy="170" r="34" fill="none" stroke="rgba(201,184,255,.3)" stroke-dasharray="3 6"/><circle cx="210" cy="170" r="4.5" fill="#c9b8ff" class="pulse"/>
+<g fill="#0b0e17" stroke-width="1.2"><circle cx="78" cy="62" r="15" stroke="rgba(168,200,255,.85)"/><circle cx="78" cy="170" r="15" stroke="rgba(242,195,139,.9)"/><circle cx="78" cy="278" r="15" stroke="rgba(159,240,210,.85)"/><circle cx="342" cy="104" r="16" stroke="rgba(159,240,210,.9)"/><circle cx="342" cy="236" r="16" stroke="rgba(168,200,255,.9)"/></g>
+<g fill="rgba(230,236,248,.78)"><circle cx="78" cy="62" r="3"/><circle cx="78" cy="170" r="3"/><circle cx="78" cy="278" r="3"/><circle cx="342" cy="104" r="3"/><circle cx="342" cy="236" r="3"/></g>
+<g font-family="JetBrains Mono,monospace" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="78" y="34">DECISIONS</text><text x="78" y="148">CONTEXT</text><text x="78" y="316">TRIBAL KNOWLEDGE</text><text x="342" y="76">AGENTS</text><text x="342" y="274">PEOPLE</text><text x="210" y="176" fill="rgba(230,236,248,.88)">GRAPH</text></g>
+</svg>
+</div>
+</div>
+</section>
+
+<section>
+<div class="label"><span>09</span><h2>Use Cases</h2></div>
+<p class="lede">Real Savant, real code. Twelve ways the platform earns its keep — from <b>agentic coding pipelines</b> to <b>local-first privacy</b>.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Agentic coding pipelines</h3><p>Colosseum claims tasks into isolated git worktrees; provider agents — Claude, Codex, Copilot, Gemini, agy — work under fail-closed validation, open merge requests, attempt bounded repair, and escalate to human review.</p></div>
+<div class="card"><div class="num">02</div><h3>Enterprise AI governance</h3><p>A model-agnostic control plane. Sanctum is the single control plane for workspace governance, with citation fact-gating: zero citations = zero output.</p></div>
+<div class="card"><div class="num">03</div><h3>Context Knowledge Graph</h3><p>AST-deterministic code intelligence and GraphRAG — entities and relationships extracted from real code, retrieved with grounding.</p></div>
+<div class="card"><div class="num">04</div><h3>MCP tool surface</h3><p>Five MCP servers — workspace, abilities, context, knowledge, reminders — exposing ~76 tools. Every project API listed, analyzed, and available in MCP.</p></div>
+<div class="card"><div class="num">05</div><h3>Security</h3><p>Endpoint scanning plus agent vulnerability testing on MCP-exposed APIs — continuous pen testing, not annual audits.</p></div>
+<div class="card"><div class="num">06</div><h3>Cross-repo dependencies</h3><p>A dependency graph across every repo: who calls whom, shared APIs and libraries, and the blast radius of any change.</p></div>
+<div class="card"><div class="num">07</div><h3>Institutional knowledge</h3><p>Decisions and context preserved in the graph, flowing from isolated workspaces to global knowledge — survives turnover.</p></div>
+<div class="card"><div class="num">08</div><h3>Skill Builder / Skill System</h3><p>Versioned, verified skills composed into agents, with Tool Belt plugins carrying capability where it is needed.</p></div>
+<div class="card"><div class="num">09</div><h3>Provider gateway</h3><p>Failover and racing across AI providers, model arena benchmarking, and local-first privacy — the best model for each job, provably.</p></div>
+<div class="card"><div class="num">10</div><h3>Delivery / PM</h3><p>Forge squad capacity, sprint planning, PRD authoring, the Athena copilot, and story grooming — all through MCP.</p></div>
+<div class="card"><div class="num">11</div><h3>Multi-agent orchestration</h3><p>Pipeline DAGs, personas and abilities resolution, and work-package execution across coordinated agents.</p></div>
+<div class="card"><div class="num">12</div><h3>Local-first privacy</h3><p>Runs on your machine, through your CLIs. No keys held, no code shipped away — your system stays yours.</p></div>
+</div>
+</section>
+
+<section>
+<div class="label"><span>10</span><h2>Agentic accomplishments</h2></div>
+<div class="rows">
+<div class="row"><div class="k">PIPELINES</div><p><b>Fail-closed agent delivery.</b> Colosseum runs provider agents in isolated worktrees with bounded repair and human-review escalation — merge requests, not messes.</p></div>
+<div class="row"><div class="k">GOVERNANCE</div><p><b>Citation fact-gating.</b> Sanctum enforces a simple rule across every workspace: zero citations = zero output.</p></div>
+<div class="row"><div class="k">PROVIDERS</div><p><b>Model-agnostic by design.</b> Failover and racing across Claude, Codex, Copilot, Gemini, and agy — benchmarked in a model arena, local-first.</p></div>
+<div class="row"><div class="k">ORCHESTRATION</div><p><b>Multi-agent work packages.</b> Pipeline DAGs with personas and abilities resolved per task, executed end to end.</p></div>
+</div>
+</section>
+
+<section>
+<div class="label"><span>11</span><h2>Focus</h2></div>
+<div class="tags"><span class="tag">Agentic systems</span><span class="tag">Context Knowledge Graphs</span><span class="tag">MCP tooling</span><span class="tag">Endpoint scanning</span><span class="tag">Pen testing</span><span class="tag">Cross-repo dependencies</span><span class="tag">Institutional knowledge</span><span class="tag">AI governance</span><span class="tag">Local-first privacy</span><span class="tag">Developer infrastructure</span></div>
+</section>
+
+<footer><span>Ahmed Shabbir</span><span>New York</span><span>Savant</span></footer>
 </main>
 </body>
 </html>
