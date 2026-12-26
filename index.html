@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#f2f4f8;--muted:rgba(230,236,248,.74);--faint:rgba(230,236,248,.46);--line:rgba(255,255,255,.1);--mint:#9ff0d2;--violet:#c4b5fd}
+:root{color-scheme:dark;--ink:#f2f4f8;--muted:rgba(230,236,248,.74);--faint:rgba(230,236,248,.46);--line:rgba(255,255,255,.1);--mint:#9ff0d2;--violet:#c4b5fd;--sky:#7dd3fc}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.8;background:linear-gradient(180deg,#0b1220 0,#05070c 520px);overflow-x:hidden}
 .glow{position:absolute;top:-220px;right:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(110,231,200,.14),rgba(167,139,250,.07) 45%,transparent 70%);filter:blur(30px);pointer-events:none}
@@ -18,7 +18,11 @@ main{position:relative;max-width:920px;margin:0 auto;padding:clamp(72px,13vh,140
 h1{font-weight:200;font-size:clamp(3rem,9vw,6.2rem);line-height:1.02;letter-spacing:-.035em;margin:.45em 0 .35em}
 h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:300;background:linear-gradient(100deg,#fff,var(--mint) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tagline{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted);max-width:34em;margin:0}
-.orb{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 24px 6px rgba(159,240,210,.4);margin:64px 0 0}
+.hero{margin-top:56px;border:1px solid var(--line);border-radius:26px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));backdrop-filter:blur(14px)}
+.hero svg,.visual svg{display:block;width:100%;height:auto}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.pulse{animation:pulse 3.6s ease-in-out infinite}.pulse2{animation:pulse 4.8s ease-in-out infinite;animation-delay:1.2s}.drift{animation:drift 7s ease-in-out infinite alternate}
 section{margin-top:clamp(84px,13vh,132px)}
 .label{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}.label span{font-size:.68rem;letter-spacing:.38em;text-transform:uppercase;color:var(--faint)}
 .label::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
@@ -28,11 +32,18 @@ h2{font-weight:200;font-size:clamp(1.9rem,4.5vw,2.7rem);letter-spacing:-.02em;ma
 .card:hover{transform:translateY(-4px);border-color:rgba(159,240,210,.35);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .num{font-size:.68rem;letter-spacing:.3em;color:var(--faint)}
 .card h3{font-weight:400;font-size:1.12rem;margin:14px 0 8px}.card p{margin:0;color:var(--muted);font-size:.96rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center}
+.split.rev>.visual{order:-1}
+.lede{font-size:1.12rem;color:var(--muted);margin:0 0 18px}.lede b{font-weight:400;color:var(--ink)}
+.points{list-style:none;margin:0;padding:0;color:var(--muted)}
+.points li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}.points li::before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px rgba(159,240,210,.7);margin-top:.65em}
+.visual{border:1px solid var(--line);border-radius:24px;padding:18px;background:radial-gradient(420px 300px at 50% 40%,rgba(110,231,200,.07),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));backdrop-filter:blur(14px)}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:24px 4px;border-bottom:1px solid var(--line);color:var(--muted)}
 .row b{font-weight:400;color:var(--ink)}.row i{font-style:normal;color:var(--mint);font-size:.8rem;letter-spacing:.2em;padding-top:.35em}
 .tags{display:flex;flex-wrap:wrap;gap:12px}.tag{padding:9px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.9rem;background:rgba(255,255,255,.03)}
 footer{margin-top:clamp(90px,14vh,140px);padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:.88rem;letter-spacing:.06em}
+@media(max-width:700px){.split{grid-template-columns:1fr}.split.rev>.visual{order:0}}
 @media(max-width:560px){.row{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
@@ -43,7 +54,20 @@ footer{margin-top:clamp(90px,14vh,140px);padding-top:28px;border-top:1px solid v
 <p class="eyebrow">Savant · Agentic Systems</p>
 <h1>Ahmed Shabbir<br><em>Savant</em></h1>
 <p class="tagline">Building Savant — a super AI ecosystem. Agentic systems, multi-agent orchestration, AI-augmented engineering.</p>
-<div class="orb"></div>
+<div class="hero" role="img" aria-label="Abstract constellation of glowing agent nodes connected by delicate lines">
+<svg viewBox="0 0 900 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="core"><stop offset="0%" stop-color="#d9fff1"/><stop offset="45%" stop-color="#6ee7c8"/><stop offset="100%" stop-color="#6ee7c8" stop-opacity="0"/></radialGradient><linearGradient id="wire" x1="0" y1="0" x2="900" y2="360"><stop stop-color="#6ee7c8" stop-opacity=".55"/><stop offset=".55" stop-color="#7dd3fc" stop-opacity=".3"/><stop offset="1" stop-color="#c4b5fd" stop-opacity=".55"/></linearGradient></defs>
+<g stroke="url(#wire)" stroke-width="1">
+<path d="M110 260 L250 150 L450 185 L640 95 L800 190"/><path d="M110 260 L330 300 L450 185 L590 285 L800 190"/><path d="M250 150 L420 70 L640 95"/><path d="M420 70 L450 185 L590 285"/><path d="M180 90 L250 150 L330 300"/><path d="M640 95 L730 285 L590 285"/><path d="M180 90 L420 70"/><path d="M110 260 L180 90"/><path d="M800 190 L730 285"/>
+</g>
+<circle cx="450" cy="185" r="58" fill="url(#core)" opacity=".5" class="pulse"/>
+<g class="drift">
+<circle cx="450" cy="185" r="11" fill="#eafff6"/><circle cx="450" cy="185" r="22" stroke="#9ff0d2" stroke-opacity=".5"/>
+<circle cx="250" cy="150" r="7" fill="#9ff0d2" class="pulse"/><circle cx="640" cy="95" r="8" fill="#c4b5fd" class="pulse2"/><circle cx="110" cy="260" r="5" fill="#7dd3fc"/><circle cx="800" cy="190" r="6" fill="#9ff0d2" class="pulse"/><circle cx="420" cy="70" r="5" fill="#e6edf8"/><circle cx="330" cy="300" r="5" fill="#c4b5fd"/><circle cx="590" cy="285" r="6" fill="#7dd3fc" class="pulse2"/><circle cx="180" cy="90" r="4" fill="#9ff0d2"/><circle cx="730" cy="285" r="4" fill="#e6edf8"/>
+</g>
+<g fill="rgba(230,236,248,.55)" font-family="Inter,sans-serif" font-size="12" letter-spacing="3"><text x="414" y="232">SAVANT</text><text x="216" y="132">SANCTUM</text><text x="596" y="76">COLOSSEUM</text><text x="548" y="316">FORGE</text><text x="752" y="172">GATEWAY</text></g>
+</svg>
+</div>
 </header>
 <section>
 <div class="label"><span>01</span><h2>Savant</h2></div>
@@ -55,7 +79,61 @@ footer{margin-top:clamp(90px,14vh,140px);padding-top:28px;border-top:1px solid v
 </div>
 </section>
 <section>
-<div class="label"><span>02</span><h2>Agentic accomplishments</h2></div>
+<div class="label"><span>02</span><h2>Context Knowledge Graph</h2></div>
+<div class="split">
+<div>
+<p class="lede"><b>Savant's living memory.</b> Entities, relationships, and context — linked as a graph that agents traverse, not a pile of documents they guess from.</p>
+<ul class="points"><li>Grounded retrieval — answers trace back to linked context.</li><li>No hallucinated context: what isn't in the graph, agents don't invent.</li><li>Every agent shares the same truth, so the swarm stays coherent.</li></ul>
+</div>
+<div class="visual" role="img" aria-label="Knowledge graph of linked entities">
+<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="rgba(159,240,210,.35)"><path d="M210 170 L90 80 M210 170 L330 70 M210 170 L80 250 M210 170 L340 255 M90 80 L330 70 M90 80 L80 250 M330 70 L340 255 M80 250 L340 255 M210 170 L210 45 M210 170 L205 300"/></g>
+<circle cx="210" cy="170" r="42" fill="rgba(110,231,200,.12)" class="pulse"/><circle cx="210" cy="170" r="13" fill="#eafff6"/>
+<circle cx="90" cy="80" r="8" fill="#9ff0d2"/><circle cx="330" cy="70" r="8" fill="#c4b5fd" class="pulse2"/><circle cx="80" cy="250" r="7" fill="#7dd3fc"/><circle cx="340" cy="255" r="7" fill="#9ff0d2"/><circle cx="210" cy="45" r="5" fill="#e6edf8"/><circle cx="205" cy="300" r="5" fill="#c4b5fd"/>
+<g fill="rgba(230,236,248,.6)" font-family="Inter,sans-serif" font-size="11" letter-spacing="2"><text x="182" y="205">CONTEXT</text><text x="58" y="58">ENTITY</text><text x="292" y="48">RELATION</text><text x="42" y="282">SOURCE</text><text x="306" y="287">AGENT</text></g>
+</svg>
+</div>
+</div>
+</section>
+<section>
+<div class="label"><span>03</span><h2>Skill Builder</h2></div>
+<div class="split rev">
+<div>
+<p class="lede"><b>Build, test, and ship agent skills.</b> Reusable capabilities, composed into agents like instruments into an ensemble.</p>
+<ul class="points"><li>Reusable skills composed into agents — write once, orchestrate everywhere.</li><li>Versioned and verified, shipped as trusted work packages.</li><li>Tested before they ever touch a live pipeline.</li></ul>
+</div>
+<div class="visual" role="img" aria-label="Stacked glowing skill blocks composing into an agent">
+<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="rgba(196,181,253,.45)" fill="rgba(255,255,255,.03)">
+<rect x="110" y="248" width="200" height="46" rx="14"/><rect x="130" y="192" width="160" height="46" rx="14"/><rect x="150" y="136" width="120" height="46" rx="14"/></g>
+<circle cx="210" cy="82" r="34" fill="rgba(196,181,253,.14)" class="pulse"/><circle cx="210" cy="82" r="10" fill="#f3efff"/>
+<path d="M210 92 L210 136 M210 182 L210 192 M210 238 L210 248" stroke="rgba(159,240,210,.6)"/>
+<g fill="rgba(230,236,248,.65)" font-family="Inter,sans-serif" font-size="11" letter-spacing="3" text-anchor="middle"><text x="210" y="52">AGENT</text><text x="210" y="164">SKILL</text><text x="210" y="220">SKILL</text><text x="210" y="276">WORK PACKAGE</text></g>
+</svg>
+</div>
+</div>
+</section>
+<section>
+<div class="label"><span>04</span><h2>Plugin Agentic Setup</h2></div>
+<div class="split">
+<div>
+<p class="lede"><b>Plug-and-play plugins</b> that extend agents with tools via MCP — drop-in capabilities, no rewiring.</p>
+<ul class="points"><li>Drop-in capabilities attached to any agent in the ecosystem.</li><li>Orchestrated from Sanctum, executed in Colosseum.</li><li>Tools arrive through MCP — GitLab, Jira, and internal systems.</li></ul>
+</div>
+<div class="visual" role="img" aria-label="Central agent hub with plugin spokes">
+<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="210" cy="170" r="96" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 7"/>
+<g stroke="rgba(125,211,252,.4)"><path d="M210 170 L210 74 M210 170 L306 170 M210 170 L210 266 M210 170 L114 170 M210 170 L278 102 M210 170 L142 238"/></g>
+<circle cx="210" cy="170" r="40" fill="rgba(125,211,252,.12)" class="pulse"/><circle cx="210" cy="170" r="12" fill="#eaf7ff"/>
+<g fill="#0b1220" stroke="rgba(159,240,210,.55)"><circle cx="210" cy="74" r="17"/><circle cx="306" cy="170" r="17"/><circle cx="210" cy="266" r="17"/><circle cx="114" cy="170" r="17"/><circle cx="278" cy="102" r="14"/><circle cx="142" cy="238" r="14"/></g>
+<g fill="#9ff0d2" font-family="Inter,sans-serif" font-size="13" text-anchor="middle"><text x="210" y="79">+</text><text x="306" y="175">+</text><text x="210" y="271">+</text><text x="114" y="175">+</text><text x="278" y="107">+</text><text x="142" y="243">+</text></g>
+<g fill="rgba(230,236,248,.6)" font-family="Inter,sans-serif" font-size="11" letter-spacing="3" text-anchor="middle"><text x="210" y="205">MCP</text><text x="210" y="40">PLUGIN</text><text x="210" y="312">PLUGIN</text></g>
+</svg>
+</div>
+</div>
+</section>
+<section>
+<div class="label"><span>05</span><h2>Agentic accomplishments</h2></div>
 <div class="rows">
 <div class="row"><i>01</i><div>A <b>multi-agent ecosystem</b> with a single control plane for pipeline design and worker lifecycle.</div></div>
 <div class="row"><i>02</i><div><b>Work-package driven</b> agent execution, verified read-only.</div></div>
@@ -65,8 +143,8 @@ footer{margin-top:clamp(90px,14vh,140px);padding-top:28px;border-top:1px solid v
 </div>
 </section>
 <section>
-<div class="label"><span>03</span><h2>Focus</h2></div>
-<div class="tags"><span class="tag">Multi-agent orchestration</span><span class="tag">MCP tooling</span><span class="tag">AI-augmented software development</span><span class="tag">Engineering leadership at scale</span></div>
+<div class="label"><span>06</span><h2>Focus</h2></div>
+<div class="tags"><span class="tag">Multi-agent orchestration</span><span class="tag">Context knowledge graphs</span><span class="tag">Agent skills</span><span class="tag">MCP tooling</span><span class="tag">AI-augmented software development</span><span class="tag">Engineering leadership at scale</span></div>
 </section>
 <footer><span>Ahmed Shabbir · New York</span><span>Savant</span></footer>
 </main>
