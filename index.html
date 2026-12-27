@@ -2,254 +2,149 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ahmed Shabbir — Savant</title>
-<meta name="description" content="Ahmed Shabbir is building Savant, an agentic system centered on a Context Knowledge Graph.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savant — AI agents that understand your system | Ahmed Shabbir</title>
+<meta name="description" content="Savant is enterprise AI governance for agents: a Context Knowledge Graph, AST code intelligence, citation fact-gating, microservices dependency mapping, coverage, support and impact analysis — local-first and model-agnostic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07090f;--panel:rgba(255,255,255,.025);--line:rgba(255,255,255,.09);--ink:#eef1f8;--muted:#9aa3b8;--mint:#6ee7c8;--violet:#a78bfa;--sky:#7dd3fc}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1000px 600px at 80% -10%,rgba(167,139,250,.16),transparent 60%),radial-gradient(900px 600px at 0% 30%,rgba(110,231,200,.10),transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(1000px 600px at 80% -10%,rgba(167,139,250,.16),transparent 60%),radial-gradient(900px 600px at 0% 30%,rgba(110,231,200,.10),transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:72px 28px 56px}
 .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:11px;color:var(--mint);font-weight:500}
 h1{font-size:clamp(48px,8vw,92px);line-height:.98;font-weight:200;letter-spacing:-.03em;margin:18px 0}
 h1 .thin{color:var(--muted)}
-.role{font-size:clamp(18px,2.6vw,24px);font-weight:300;color:var(--muted);max-width:760px;line-height:1.55}
+.role{font-size:clamp(18px,2.6vw,24px);font-weight:300;color:var(--muted);max-width:800px;line-height:1.55}
 .hero{margin:48px 0 8px;border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:18px}
 .hero svg,.visual svg{width:100%;height:auto;display:block}
-@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+svg text{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.18em;fill:#9aa3b8;font-weight:600}
+svg .t2{fill:#eef1f8;font-size:13px}svg .tm{fill:#6ee7c8}svg .tv{fill:#a78bfa}svg .ts{fill:#7dd3fc}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 .pulse{animation:pulse 3.6s ease-in-out infinite}.drift{animation:drift 5.5s ease-in-out infinite alternate}
-@keyframes sweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.sweep{transform-box:view-box;transform-origin:210px 170px;animation:sweep 9s linear infinite}
+@keyframes sweep{from{transform:rotate(0)}to{transform:rotate(360deg)}}.sweep{transform-box:view-box;transform-origin:210px 170px;animation:sweep 9s linear infinite}
 @keyframes ripple{0%{opacity:.65}100%{opacity:.06}}.ripple{animation:ripple 3.4s ease-out infinite}
 section{margin-top:84px}
 .label{display:flex;align-items:center;gap:14px;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--mint);margin-bottom:18px}
-.label span{color:var(--muted)}
-.label::after{content:"";height:1px;flex:1;background:var(--line)}
+.label span{color:var(--muted)}.label::after{content:"";height:1px;flex:1;background:var(--line)}
 h2{font-size:clamp(30px,4.5vw,46px);font-weight:250;letter-spacing:-.02em;margin:0 0 16px}
-.lede{font-size:18px;line-height:1.7;color:var(--muted);font-weight:300;max-width:820px}
+.lede{font-size:18px;line-height:1.7;color:var(--muted);font-weight:300;max-width:840px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
 .card{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel)}
 .card .num{font-size:11px;letter-spacing:.24em;color:var(--mint)}
-.card h3{margin:12px 0 8px;font-size:19px;font-weight:500}
-.card p{margin:0;color:var(--muted);line-height:1.65;font-weight:300;font-size:15px}
-.split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-.split.rev>.visual{order:-1}
+.card h3{margin:12px 0 8px;font-size:19px;font-weight:500}.card p{margin:0;color:var(--muted);line-height:1.65;font-weight:300;font-size:15px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}.split.rev>.visual{order:-1}
 @media(max-width:820px){.split{grid-template-columns:1fr}.split.rev>.visual{order:0}}
-.visual{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:16px}
-.points{list-style:none;padding:0;margin:24px 0 0}
-.points li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.6;font-weight:300}
-.points li::before{content:"—  ";color:var(--mint)}
-.rows{margin-top:10px}
-.row{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
-.row i{font-style:normal;color:var(--mint);font-size:12px;letter-spacing:.2em;padding-top:4px}
-.row b{display:block;font-size:18px;font-weight:500;margin-bottom:5px}
-.row span{color:var(--muted);line-height:1.65;font-weight:300}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.tag{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted);font-size:13px;font-weight:300}
-footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.visual{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:16px;margin-top:24px}
+.points{list-style:none;padding:0;margin:24px 0 0}.points li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.6;font-weight:300}
+.points li::before{content:"—  ";color:var(--mint)}.points b,.card b{color:var(--ink);font-weight:500}
+.rows{margin-top:10px}.row{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row i{font-style:normal;color:var(--mint);font-size:12px;letter-spacing:.2em;padding-top:4px}.row b{display:block;font-size:18px;font-weight:500;margin-bottom:5px}.row span{color:var(--muted);line-height:1.65;font-weight:300}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.tag{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:28px}.stat{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--panel)}.stat b{display:block;font-size:32px;font-weight:250;color:var(--mint)}.stat span{color:var(--muted);font-size:14px;line-height:1.5;font-weight:300}
+.cta{border:1px solid rgba(110,231,200,.35);border-radius:24px;padding:36px;background:linear-gradient(135deg,rgba(110,231,200,.08),rgba(167,139,250,.08))}
+footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:300}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="eyebrow">Ahmed Shabbir</div>
-<h1>Building <span class="thin">Savant</span></h1>
-<p class="role">An agentic system centered on a Context Knowledge Graph — software that understands the system before it acts on it.</p>
-<div class="hero" role="img" aria-label="Constellation of connected knowledge nodes">
-<svg viewBox="0 0 880 300" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(125,211,252,.28)"><path d="M440 150 L180 72 M440 150 L300 238 M440 150 L590 58 M440 150 L716 196 M440 150 L640 252 M180 72 L300 238 M590 58 L716 196 M300 238 L640 252"/></g><g class="drift"><circle cx="440" cy="150" r="34" fill="rgba(110,231,200,.10)" stroke="rgba(110,231,200,.65)"/><circle cx="440" cy="150" r="5" fill="#6ee7c8" class="pulse"/></g><g fill="#0b0e17" stroke-width="1.2"><circle cx="180" cy="72" r="17" stroke="rgba(125,211,252,.8)"/><circle cx="300" cy="238" r="13" stroke="rgba(167,139,250,.8)"/><circle cx="590" cy="58" r="15" stroke="rgba(110,231,200,.8)"/><circle cx="716" cy="196" r="18" stroke="rgba(125,211,252,.8)"/><circle cx="640" cy="252" r="11" stroke="rgba(242,195,139,.85)"/></g><g font-family="Inter,sans-serif" font-size="10" letter-spacing="2.4" fill="rgba(230,236,248,.58)" text-anchor="middle"><text x="440" y="204">CONTEXT</text><text x="180" y="42">CODE</text><text x="590" y="30">APIS</text><text x="716" y="238">SYSTEMS</text></g></svg>
+<div class="eyebrow">Savant · Enterprise AI Governance · by Ahmed Shabbir</div>
+<h1>Your AI doesn’t know<br><span class="thin">your system. Savant does.</span></h1>
+<p class="role">Generic models guess. Savant grounds every agent in your code, services, decisions and history — so AI work ships faster, cites its evidence, and stays inside your governance. Local-first. Model-agnostic. Built for production, not demos.</p>
+<div class="hero" role="img" aria-label="Savant context hub connecting code, services, knowledge and agents">
+<svg viewBox="0 0 880 300" fill="none"><g stroke="rgba(125,211,252,.22)"><path d="M440 150 150 70M440 150 150 230M440 150 730 70M440 150 730 230M440 150 440 40M440 150 440 260"/></g><circle cx="440" cy="150" r="72" stroke="rgba(110,231,200,.5)"/><circle cx="440" cy="150" r="52" stroke="rgba(167,139,250,.45)" class="pulse"/><text x="440" y="146" text-anchor="middle" class="t2">SAVANT</text><text x="440" y="166" text-anchor="middle" class="tm">CONTEXT GRAPH</text><g fill="#0b0f18" stroke="rgba(255,255,255,.22)"><rect x="70" y="48" width="160" height="44" rx="22"/><rect x="70" y="208" width="160" height="44" rx="22"/><rect x="650" y="48" width="160" height="44" rx="22"/><rect x="650" y="208" width="160" height="44" rx="22"/><rect x="360" y="18" width="160" height="44" rx="22"/><rect x="360" y="238" width="160" height="44" rx="22"/></g><g text-anchor="middle"><text x="150" y="75">CODE · AST</text><text x="150" y="235">SERVICES</text><text x="730" y="75">AGENTS</text><text x="730" y="235">SUPPORT</text><text x="440" y="45">KNOWLEDGE</text><text x="440" y="265">GOVERNANCE</text></g></svg>
 </div>
+<div class="stats"><div class="stat"><b>~76</b><span>MCP tools across five Savant servers</span></div><div class="stat"><b>100%</b><span>citation-gated — no source, no claim</span></div><div class="stat"><b>Local-first</b><span>your code and context stay under your control</span></div><div class="stat"><b>Any model</b><span>model-agnostic — switch models, keep the brain</span></div></div>
 </header>
 
-<section>
-<div class="label"><span>01</span> Savant</div>
-<h2>One system, many minds</h2>
-<p class="lede">Savant is a local-first agentic platform: a Context Knowledge Graph at the center, surrounded by governance, delivery, orchestration, and a skill system — so agents work with real understanding of a codebase, not fragments of it.</p>
+<section><div class="label"><span>01</span> Why Savant</div><h2>Stop paying for confident guesses</h2>
+<p class="lede">The pain is familiar: agents invent APIs, miss the service that breaks, repeat questions your team already answered, and produce work nobody can audit. Savant is the missing layer between your models and your enterprise — one governed context system that makes every agent smarter on day one and safer every day after.</p>
 <div class="grid">
-<div class="card"><div class="num">01</div><h3>Sanctum / Olympus</h3><p>The control plane. Workspaces, abilities, personas, and governance for every agent run.</p></div>
-<div class="card"><div class="num">02</div><h3>Colosseum</h3><p>Agentic coding pipelines. Tasks claimed, isolated in worktrees, validated fail-closed, shipped as merge requests.</p></div>
-<div class="card"><div class="num">03</div><h3>Forge</h3><p>Delivery planning. Squad capacity, sprints, and PRDs connected to the code they describe.</p></div>
-<div class="card"><div class="num">04</div><h3>Athena</h3><p>The copilot. Grounded answers and story grooming, drawn from the graph.</p></div>
-<div class="card"><div class="num">05</div><h3>MCP Surface</h3><p>Five MCP servers and ~76 tools exposing the whole system to agents.</p></div>
-<div class="card"><div class="num">06</div><h3>Skill System</h3><p>Versioned, verified skills composed into agents on demand.</p></div>
-</div>
-</section>
+<div class="card"><div class="num">DIFFERENT</div><h3>AST code intelligence</h3><p>Not text search dressed up as understanding. Savant parses code structure — symbols, calls, contracts — deterministically, so answers follow the real architecture.</p></div>
+<div class="card"><div class="num">DIFFERENT</div><h3>Citation fact-gating</h3><p>Every claim must cite a source in the graph or it does not ship. Hallucination is treated as a defect, not a personality trait.</p></div>
+<div class="card"><div class="num">DIFFERENT</div><h3>Local-first, model-agnostic</h3><p>Run where your data lives, with the model you choose. No lock-in, no surrendering your codebase to earn intelligence.</p></div>
+<div class="card"><div class="num">GOVERNED</div><h3>Enterprise AI governance</h3><p>Permissions, provenance, audit trails and policy around every tool call — the controls leadership needs to say yes to agents.</p></div>
+</div></section>
 
-<section>
-<div class="label"><span>02</span> Context Knowledge Graph</div>
-<div class="split">
-<div>
-<h2>Understanding, structured</h2>
-<p class="lede">The graph is built deterministically from the AST — entities, relationships, and invariants extracted from real code — then enriched with decisions and history. Retrieval is grounded: zero citations, zero output.</p>
-<ul class="points">
-<li>AST-deterministic extraction — parsed, not guessed</li>
-<li>GraphRAG over entities and relationships</li>
-<li>Citation fact-gating on every answer</li>
-<li>Cross-repo dependencies and blast radius</li>
-</ul>
-</div>
-<div class="visual" role="img" aria-label="Facts flowing into a central knowledge graph">
-<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(125,211,252,.3)"><path d="M70 60 L210 170 M350 56 L210 170 M62 276 L210 170 M356 282 L210 170 M210 34 L210 170"/></g><circle cx="210" cy="170" r="58" fill="rgba(110,231,200,.07)" stroke="rgba(110,231,200,.55)"/><circle cx="210" cy="170" r="38" fill="none" stroke="rgba(110,231,200,.28)" stroke-dasharray="3 6"/><circle cx="210" cy="170" r="5" fill="#6ee7c8" class="pulse"/><g fill="#0b0e17" stroke-width="1.2"><circle cx="70" cy="60" r="15" stroke="rgba(125,211,252,.85)"/><circle cx="350" cy="56" r="15" stroke="rgba(167,139,250,.85)"/><circle cx="62" cy="276" r="15" stroke="rgba(242,195,139,.9)"/><circle cx="356" cy="282" r="15" stroke="rgba(110,231,200,.85)"/><circle cx="210" cy="34" r="12" stroke="rgba(125,211,252,.8)"/></g><g font-family="Inter,sans-serif" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="70" y="32">CODE</text><text x="350" y="28">APIS</text><text x="62" y="314">HISTORY</text><text x="356" y="320">CONFIG</text><text x="210" y="246">GRAPH</text></g></svg>
-</div>
-</div>
-</section>
+<section><div class="label"><span>02</span> Context Knowledge Graph</div>
+<div class="split"><div><h2>One graph your whole AI estate can trust</h2><p class="lede">Code, docs, decisions, services and history stop living in silos. The Context Knowledge Graph connects them once, then serves every agent, search and workflow from the same truth.</p><ul class="points"><li><b>Typed nodes, typed edges</b> — provenance on every fact</li><li><b>GraphRAG retrieval</b> — meaning plus structure, not chunks alone</li><li><b>Contradictions surfaced</b> — stale knowledge flagged, not repeated</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><g stroke="rgba(125,211,252,.28)"><path d="M210 170 80 80M210 170 340 80M210 170 80 260M210 170 340 260M80 80 340 80M80 260 340 260"/></g><circle cx="210" cy="170" r="46" stroke="#6ee7c8"/><text x="210" y="166" text-anchor="middle" class="t2">CONTEXT</text><text x="210" y="184" text-anchor="middle" class="tm">GRAPH</text><g text-anchor="middle"><circle cx="80" cy="80" r="34" stroke="rgba(255,255,255,.3)"/><text x="80" y="84">CODE</text><circle cx="340" cy="80" r="34" stroke="rgba(255,255,255,.3)"/><text x="340" y="84">DOCS</text><circle cx="80" cy="260" r="34" stroke="rgba(255,255,255,.3)"/><text x="80" y="264">DECISIONS</text><circle cx="340" cy="260" r="34" stroke="rgba(255,255,255,.3)"/><text x="340" y="264">SERVICES</text></g></svg></div></div></section>
 
-<section>
-<div class="label"><span>03</span> Skill Builder</div>
-<div class="split rev">
-<div>
-<h2>Expertise, packaged</h2>
-<p class="lede">Skill Builder turns verified knowledge into versioned skills that compose into agents — each scoped, testable, and carrying its own evidence.</p>
-<ul class="points">
-<li>Skills generated from the graph, grounded in real behavior</li>
-<li>Versioned as the underlying system changes</li>
-<li>Personas and abilities resolved per task</li>
-<li>Tool Belt plugins carry capability where needed</li>
-</ul>
-</div>
-<div class="visual" role="img" aria-label="Knowledge crystallizing into a skill">
-<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(167,139,250,.32)"><path d="M86 170 L210 170 M210 170 L334 92 M210 170 L334 170 M210 170 L334 248"/></g><g class="drift"><path d="M210 104 L262 170 L210 236 L158 170 Z" fill="rgba(167,139,250,.09)" stroke="rgba(167,139,250,.7)"/><path d="M210 132 L238 170 L210 208 L182 170 Z" fill="none" stroke="rgba(167,139,250,.4)"/></g><circle cx="210" cy="170" r="4.5" fill="#a78bfa" class="pulse"/><g fill="#0b0e17" stroke-width="1.2"><circle cx="86" cy="170" r="16" stroke="rgba(110,231,200,.85)"/><circle cx="334" cy="92" r="13" stroke="rgba(125,211,252,.85)"/><circle cx="334" cy="170" r="13" stroke="rgba(110,231,200,.85)"/><circle cx="334" cy="248" r="13" stroke="rgba(242,195,139,.9)"/></g><g font-family="Inter,sans-serif" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="86" y="212">GRAPH</text><text x="210" y="272">SKILL</text><text x="334" y="66">SCOPE</text><text x="334" y="206">EVIDENCE</text><text x="334" y="284">TESTS</text></g></svg>
-</div>
-</div>
-</section>
+<section><div class="label"><span>03</span> Skill Builder</div>
+<div class="split rev"><div><h2>Turn your best engineer’s judgment into a reusable skill</h2><p class="lede">Expertise trapped in one head is a bottleneck and a risk. Skill Builder captures how your team actually works — patterns, checks, pitfalls — and packages it as governed skills any agent can run.</p><ul class="points"><li>Author once, reuse across teams and models</li><li>Skills carry their evidence and guardrails with them</li><li>New joiners inherit senior judgment on day one</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><g stroke="rgba(167,139,250,.35)"><rect x="60" y="60" width="300" height="52" rx="16"/><rect x="60" y="144" width="300" height="52" rx="16"/><rect x="60" y="228" width="300" height="52" rx="16"/></g><text x="84" y="92" class="t2">PATTERN</text><text x="84" y="176" class="t2">CHECKS + GUARDRAILS</text><text x="84" y="260" class="tm">REUSABLE SKILL</text><path d="M210 112v32M210 196v32" stroke="#6ee7c8"/></svg></div></div></section>
 
-<section>
-<div class="label"><span>04</span> Plugin Agentic Setup</div>
-<div class="split">
-<div>
-<h2>Drop it into your agents</h2>
-<p class="lede">A plugin-first setup wires the graph, skills, and guardrails into the agent tools you already use — five MCP servers, ~76 tools, no migration.</p>
-<ul class="points">
-<li>Workspace — projects and tasks</li>
-<li>Abilities — skills on demand</li>
-<li>Context — the graph, queryable</li>
-<li>Knowledge — decisions preserved</li>
-<li>Reminders — agents that follow up</li>
-</ul>
-</div>
-<div class="visual" role="img" aria-label="A plugin connecting an agent to the graph">
-<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(110,231,200,.32)"><path d="M104 170 L178 170 M242 170 L316 170" stroke-dasharray="2 7"/></g><rect x="58" y="124" width="92" height="92" rx="20" fill="rgba(125,211,252,.07)" stroke="rgba(125,211,252,.65)"/><rect x="270" y="124" width="92" height="92" rx="20" fill="rgba(110,231,200,.07)" stroke="rgba(110,231,200,.65)"/><g class="drift"><path d="M210 128 L246 170 L210 212 L174 170 Z" fill="rgba(242,195,139,.10)" stroke="rgba(242,195,139,.8)"/></g><circle cx="210" cy="170" r="4.5" fill="#f2c38b" class="pulse"/><g font-family="Inter,sans-serif" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.62)" text-anchor="middle"><text x="104" y="176">AGENT</text><text x="210" y="244">PLUGIN</text><text x="316" y="176">SAVANT</text></g></svg>
-</div>
-</div>
-</section>
+<section><div class="label"><span>04</span> Plugin</div>
+<div class="split"><div><h2>Meet developers where they already work</h2><p class="lede">No new tab, no new ritual. The Savant plugin brings graph-grounded context into the editor and agent workflow, so the right answer arrives at the moment of the decision.</p><ul class="points"><li>Context-aware completion, review and refactoring</li><li>Citations inline — verify without leaving the flow</li><li>Same governance in the IDE as in production agents</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><rect x="50" y="50" width="320" height="240" rx="20" stroke="rgba(255,255,255,.25)"/><path d="M50 96h320" stroke="rgba(255,255,255,.18)"/><circle cx="78" cy="73" r="6" fill="#6ee7c8"/><circle cx="100" cy="73" r="6" fill="#a78bfa"/><circle cx="122" cy="73" r="6" fill="#7dd3fc"/><g stroke="rgba(154,163,184,.5)"><path d="M84 140h180M84 176h240M84 212h140"/></g><rect x="84" y="238" width="180" height="30" rx="15" stroke="#6ee7c8"/><text x="104" y="258" class="tm">SAVANT · CITED</text></svg></div></div></section>
 
-<section>
-<div class="label"><span>05</span> Endpoint Scanning for Security</div>
-<div class="split rev">
-<div>
-<h2>No blind spots</h2>
-<p class="lede">Savant agents continuously scan every endpoint — devices, services, APIs, and exposed surfaces — for vulnerabilities, misconfigurations, leaked credentials and secrets, open ports, and outdated software.</p>
-<ul class="points">
-<li>Continuous, agent-driven scanning — not a point-in-time audit</li>
-<li>Findings land in the Context Knowledge Graph, tied to assets and owners</li>
-<li>Risk-ranked by real exposure and impact</li>
-<li>Verified remediation work packages, checked closed by agents</li>
-</ul>
-<div class="tags"><span class="tag">Vulnerabilities</span><span class="tag">Misconfigurations</span><span class="tag">Leaked secrets</span><span class="tag">Open ports</span><span class="tag">Outdated software</span></div>
-</div>
-<div class="visual" role="img" aria-label="A Savant agent sweeping across endpoint nodes, flagging an exposed surface">
-<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="scanGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6ee7c8" stop-opacity=".32"/><stop offset="100%" stop-color="#6ee7c8" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="rgba(110,231,200,.18)"><circle cx="210" cy="170" r="54"/><circle cx="210" cy="170" r="98" stroke-dasharray="3 7"/><circle cx="210" cy="170" r="140"/></g><g stroke="rgba(125,211,252,.24)"><path d="M210 170 L92 84 M210 170 L332 70 M210 170 L358 216 M210 170 L98 264 M210 170 L214 306"/></g><g class="sweep"><path d="M210 170 L210 30 A140 140 0 0 1 309 71 Z" fill="url(#scanGlow)"/><path d="M210 170 L210 30" stroke="rgba(110,231,200,.85)" stroke-width="1.2"/></g><circle cx="210" cy="170" r="27" fill="rgba(110,231,200,.12)" stroke="rgba(110,231,200,.7)"/><circle cx="210" cy="170" r="4.5" fill="#6ee7c8" class="pulse"/><g fill="#0b0e17" stroke-width="1.2"><circle cx="92" cy="84" r="15" stroke="rgba(125,211,252,.85)"/><circle cx="332" cy="70" r="16" stroke="rgba(242,195,139,.95)"/><circle cx="358" cy="216" r="14" stroke="rgba(167,139,250,.85)"/><circle cx="98" cy="264" r="14" stroke="rgba(110,231,200,.85)"/><circle cx="214" cy="306" r="12" stroke="rgba(125,211,252,.8)"/></g><circle cx="332" cy="70" r="25" fill="none" stroke="rgba(242,195,139,.55)" class="ripple"/><circle cx="332" cy="70" r="3.4" fill="#f2c38b" class="pulse"/><g font-family="Inter,sans-serif" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="92" y="54">DEVICE</text><text x="332" y="38">EXPOSED API</text><text x="358" y="254">SERVICE</text><text x="98" y="302">OPEN PORT</text><text x="210" y="176" fill="rgba(230,236,248,.85)">AGENT</text></g></svg>
-</div>
-</div>
-</section>
+<section><div class="label"><span>05</span> Abilities, Skills &amp; Plugins — Standardized Flows</div><div class="split"><div><h2>One way of working, across the whole org</h2><p class="lede">No more every team inventing its own AI workflow. Abilities, Skills and Plugins standardize how every team and agent works — same flows, same quality gates, same governance — so quality stops depending on who wrote the prompt.</p><ul class="points"><li><b>Abilities</b> — personas and prompt assets resolved per repo and tag, so the right expert shows up for the right codebase</li><li><b>Skills</b> — versioned, verified procedures every agent follows the same way, every time</li><li><b>Plugins / Tool Belt</b> — drop-in MCP tools that extend capability without bespoke integration work</li><li>Same flows, same quality gates, same governance — across the org</li></ul></div><div class="visual"><svg viewBox="0 0 420 340" fill="none"><g stroke="rgba(125,211,252,.3)"><path d="M60 60C150 60 160 170 245 170M60 170h185M60 280C150 280 160 170 245 170"/></g><g text-anchor="middle"><text x="60" y="50">TEAM A</text><text x="60" y="160">TEAM B</text><text x="60" y="300">TEAM C</text></g><rect x="245" y="128" width="140" height="84" rx="18" stroke="#6ee7c8"/><text x="315" y="164" text-anchor="middle" class="t2">ONE STANDARD</text><text x="315" y="186" text-anchor="middle" class="tm">FLOW · GATES</text><g fill="#7dd3fc"><circle cx="60" cy="60" r="5"/><circle cx="60" cy="170" r="5"/><circle cx="60" cy="280" r="5"/></g></svg></div></div></section><section><div class="label"><span>06</span> Endpoint Scanning</div>
+<div class="split rev"><div><h2>Know every door into your system</h2><p class="lede">Undocumented endpoints are unowned risk. Savant scans code and services to inventory every API surface, its contract, its owner and its exposure — before an attacker or an auditor finds it for you.</p><ul class="points"><li>Complete endpoint inventory, kept current automatically</li><li>Contracts, auth and data sensitivity per endpoint</li><li>Shadow and orphaned APIs flagged for action</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><circle cx="210" cy="170" r="130" stroke="rgba(125,211,252,.25)"/><circle cx="210" cy="170" r="86" stroke="rgba(125,211,252,.35)"/><circle cx="210" cy="170" r="42" stroke="rgba(110,231,200,.5)"/><g class="sweep"><path d="M210 170 210 40" stroke="#6ee7c8"/></g><g fill="#7dd3fc"><circle cx="290" cy="110" r="5"/><circle cx="150" cy="230" r="5"/><circle cx="300" cy="240" r="5"/></g><text x="210" y="322" text-anchor="middle">EVERY ENDPOINT · MAPPED</text></svg></div></div></section>
 
-<section>
-<div class="label"><span>06</span> MCP Flow — Code to Pen Test</div>
-<div class="split">
-<div>
-<h2>From code to pen test</h2>
-<p class="lede">Every code project is scanned, its APIs catalogued and analyzed, then exposed through MCP — where AI agents probe those APIs for vulnerabilities. Continuous automated pen testing, tied straight back to the endpoint scan.</p>
-<ul class="points">
-<li>All code projects scanned — every API listed, none overlooked</li>
-<li>APIs analyzed for surface, auth, and risk</li>
-<li>Available in MCP — agents call and test them directly</li>
-<li>Findings feed the graph, risk-ranked, as verified remediation work</li>
-</ul>
-</div>
-<div class="visual" role="img" aria-label="Flow from code projects through listed, analyzed, MCP-available APIs to AI agent vulnerability testing and pen test">
-<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M72 36 L72 304" stroke="rgba(125,211,252,.3)" stroke-dasharray="2 6"/><g fill="#0b0e17" stroke-width="1.2"><circle cx="72" cy="36" r="13" stroke="rgba(125,211,252,.85)"/><circle cx="72" cy="90" r="13" stroke="rgba(125,211,252,.85)"/><circle cx="72" cy="144" r="13" stroke="rgba(167,139,250,.9)"/><circle cx="72" cy="198" r="14" stroke="rgba(110,231,200,.9)"/><circle cx="72" cy="252" r="13" stroke="rgba(242,195,139,.95)"/><circle cx="72" cy="304" r="14" stroke="rgba(110,231,200,.95)"/></g><circle r="4" fill="#6ee7c8" class="pulse"><animateMotion dur="6s" repeatCount="indefinite" path="M72 36 L72 304"/></circle><g font-family="Inter,sans-serif" font-size="11" letter-spacing="2.4" fill="rgba(230,236,248,.82)"><text x="104" y="41">CODE PROJECTS</text><text x="104" y="95">APIS LISTED</text><text x="104" y="149">ANALYZED</text><text x="104" y="203">AVAILABLE IN MCP</text><text x="104" y="257">AI AGENT VULN TESTING</text><text x="104" y="309">PEN TEST</text></g><g font-family="Inter,sans-serif" font-size="11" font-weight="300" fill="rgba(230,236,248,.45)"><text x="104" y="57">every project scanned</text><text x="104" y="111">catalogued, none missed</text><text x="104" y="165">surface, auth &amp; risk</text><text x="104" y="219">agents can call them</text><text x="104" y="273">probing for vulnerabilities</text><text x="104" y="325">continuous, automated</text></g></svg>
-</div>
-</div>
-</section>
+<section><div class="label"><span>07</span> MCP Flow — Pen Testing</div>
+<div class="split"><div><h2>Security testing that understands the system it attacks</h2><p class="lede">Through MCP, Savant drives penetration-testing flows with full context of services, contracts and trust boundaries — findings grounded in real paths through your architecture, not generic checklists.</p><ul class="points"><li>Attack paths traced across services and data flows</li><li>Findings cited to code and configuration evidence</li><li>Remediation guidance agents can act on immediately</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><g stroke="rgba(167,139,250,.4)"><path d="M70 170h90M260 170h90"/></g><rect x="160" y="128" width="100" height="84" rx="18" stroke="#6ee7c8"/><text x="210" y="166" text-anchor="middle" class="t2">MCP</text><text x="210" y="186" text-anchor="middle" class="tm">FLOW</text><text x="70" y="150">TEST</text><text x="300" y="150">FINDING</text><circle cx="70" cy="170" r="8" fill="#a78bfa" class="pulse"/><circle cx="350" cy="170" r="8" fill="#6ee7c8"/></svg></div></div></section>
 
-<section>
-<div class="label"><span>07</span> Cross-Repo Dependencies</div>
-<div class="split rev">
-<div>
-<h2>Who calls whom</h2>
-<p class="lede">Savant maps dependencies across all your repos — shared APIs and libraries, every consumer known, and the blast radius of a change computed before you ship it, visualized in the knowledge graph.</p>
-<ul class="points">
-<li>Call graphs that span repository boundaries</li>
-<li>Shared APIs and libraries, with every consumer known</li>
-<li>Blast radius of any change, before it lands</li>
-<li>Impact visualized in the graph</li>
-</ul>
-</div>
-<div class="visual" role="img" aria-label="Repositories connected through a shared API, with blast radius rippling outward">
-<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="rgba(242,195,139,.35)"><circle cx="210" cy="170" r="62" class="ripple"/><circle cx="210" cy="170" r="104" stroke-dasharray="3 7"/><circle cx="210" cy="170" r="142" stroke="rgba(125,211,252,.16)"/></g><g stroke="rgba(125,211,252,.3)"><path d="M210 170 L84 78 M210 170 L336 74 M210 170 L352 238 M210 170 L88 262 M210 170 L210 300"/></g><circle cx="210" cy="170" r="30" fill="rgba(242,195,139,.10)" stroke="rgba(242,195,139,.8)"/><circle cx="210" cy="170" r="4.5" fill="#f2c38b" class="pulse"/><g fill="#0b0e17" stroke-width="1.2"><circle cx="84" cy="78" r="17" stroke="rgba(125,211,252,.85)"/><circle cx="336" cy="74" r="17" stroke="rgba(110,231,200,.85)"/><circle cx="352" cy="238" r="15" stroke="rgba(167,139,250,.85)"/><circle cx="88" cy="262" r="15" stroke="rgba(125,211,252,.85)"/><circle cx="210" cy="300" r="13" stroke="rgba(110,231,200,.8)"/></g><g font-family="Inter,sans-serif" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="84" y="46">WEB REPO</text><text x="336" y="42">MOBILE</text><text x="352" y="276">WORKER</text><text x="88" y="300">DATA</text><text x="210" y="176" fill="rgba(230,236,248,.88)">SHARED API</text><text x="210" y="22">BLAST RADIUS</text></g></svg>
-</div>
-</div>
-</section>
+<section><div class="label"><span>08</span> Microservices Dependencies</div>
+<div class="split rev"><div><h2>See the whole estate, not one repo at a time</h2><p class="lede">Microservices fail at the seams. Savant maps every service, API and contract into the Context Knowledge Graph — service-to-service calls, shared data, queues, versions — so dependencies are visible before they become incidents.</p><ul class="points"><li><b>Every service, API and contract</b> mapped in one graph</li><li><b>Service-to-service calls and shared data</b> traced end to end</li><li><b>Version drift caught early</b> — who still calls the old contract?</li><li>Cross-repo impact answered in seconds, with citations</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><g stroke="rgba(125,211,252,.3)"><path d="M90 90 210 170 330 90M90 250 210 170 330 250M90 90 90 250M330 90 330 250"/></g><g fill="#0b0f18" stroke="rgba(255,255,255,.3)"><rect x="40" y="66" width="100" height="48" rx="14"/><rect x="280" y="66" width="100" height="48" rx="14"/><rect x="40" y="226" width="100" height="48" rx="14"/><rect x="280" y="226" width="100" height="48" rx="14"/></g><circle cx="210" cy="170" r="38" stroke="#6ee7c8"/><g text-anchor="middle"><text x="90" y="95">AUTH</text><text x="330" y="95">BILLING</text><text x="90" y="255">ORDERS</text><text x="330" y="255">SEARCH</text><text x="210" y="166" class="t2">API</text><text x="210" y="184" class="tm">GRAPH</text></g></svg></div></div></section>
 
-<section>
-<div class="label"><span>08</span> Institutional Knowledge</div>
-<div class="split">
-<div>
-<h2>What the team knows, kept</h2>
-<p class="lede">Capture decisions, context, and tribal knowledge before it is lost — preserved in the Context Knowledge Graph, queryable by agents and people, surviving turnover.</p>
-<ul class="points">
-<li>Why things were built this way — not just how</li>
-<li>Tribal knowledge made explicit and searchable</li>
-<li>Isolated → global knowledge pipeline</li>
-<li>Agents and new teammates query the same memory</li>
-</ul>
-</div>
-<div class="visual" role="img" aria-label="Decisions, context, and tribal knowledge preserved in the graph for agents and people">
-<svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="rgba(167,139,250,.3)"><path d="M78 62 L210 170 M78 170 L210 170 M78 278 L210 170 M210 170 L342 104 M210 170 L342 236"/></g><circle cx="210" cy="170" r="52" fill="rgba(167,139,250,.08)" stroke="rgba(167,139,250,.6)"/><circle cx="210" cy="170" r="34" fill="none" stroke="rgba(167,139,250,.3)" stroke-dasharray="3 6"/><circle cx="210" cy="170" r="4.5" fill="#a78bfa" class="pulse"/><g fill="#0b0e17" stroke-width="1.2"><circle cx="78" cy="62" r="15" stroke="rgba(125,211,252,.85)"/><circle cx="78" cy="170" r="15" stroke="rgba(242,195,139,.9)"/><circle cx="78" cy="278" r="15" stroke="rgba(110,231,200,.85)"/><circle cx="342" cy="104" r="16" stroke="rgba(110,231,200,.9)"/><circle cx="342" cy="236" r="16" stroke="rgba(125,211,252,.9)"/></g><g font-family="Inter,sans-serif" font-size="9.5" letter-spacing="2.2" fill="rgba(230,236,248,.6)" text-anchor="middle"><text x="78" y="34">DECISIONS</text><text x="78" y="148">CONTEXT</text><text x="78" y="316">TRIBAL KNOWLEDGE</text><text x="342" y="76">AGENTS</text><text x="342" y="274">PEOPLE</text><text x="210" y="176" fill="rgba(230,236,248,.88)">GRAPH</text></g></svg>
-</div>
-</div>
-</section>
+<section><div class="label"><span>09</span> Institutional Knowledge</div>
+<div class="split"><div><h2>When people leave, the knowledge stays</h2><p class="lede">Decisions, incidents, workarounds, the why behind the code — Savant captures institutional knowledge into the graph and serves it back at the moment it matters, cited and current.</p><ul class="points"><li>Decisions linked to the code they shaped</li><li>Incident lessons attached to the services they concern</li><li>Onboarding measured in days, not quarters</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><g stroke="rgba(110,231,200,.35)"><circle cx="210" cy="170" r="120"/><circle cx="210" cy="170" r="80"/><circle cx="210" cy="170" r="42"/></g><text x="210" y="166" text-anchor="middle" class="t2">MEMORY</text><text x="210" y="186" text-anchor="middle" class="tm">THAT LASTS</text><g fill="#a78bfa"><circle cx="210" cy="50" r="5"/><circle cx="330" cy="170" r="5"/><circle cx="90" cy="170" r="5"/></g></svg></div></div></section>
 
-<section>
-<div class="label"><span>09</span> Use Cases</div>
-<h2>Real Savant, real code</h2>
-<p class="lede">Twelve ways the platform earns its keep — from agentic coding pipelines to local-first privacy.</p>
+<section><div class="label"><span>10</span> Institutional Knowledge Coverage</div>
+<div class="split rev"><div><h2>Know what your AI knows — and what it doesn’t</h2><p class="lede">Coverage turns knowledge from a hope into a metric. Savant measures what share of your systems, services and decisions is captured in the graph, flags the gaps, and scores completeness — so you invest where ignorance is most expensive.</p><ul class="points"><li><b>Coverage percentage</b> per system, service and decision area</li><li><b>Gaps flagged automatically</b> — undocumented, unowned, stale</li><li><b>Knowledge completeness score</b> leadership can track over time</li><li>Agents know their limits and say so, instead of guessing</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><circle cx="210" cy="160" r="105" stroke="rgba(255,255,255,.16)" stroke-width="14"/><circle cx="210" cy="160" r="105" stroke="#6ee7c8" stroke-width="14" stroke-dasharray="560 660" stroke-linecap="round" transform="rotate(-90 210 160)"/><text x="210" y="156" text-anchor="middle" class="t2" font-size="30">COVERAGE</text><text x="210" y="182" text-anchor="middle" class="tm">SCORE · GAPS FLAGGED</text><text x="210" y="312" text-anchor="middle">SYSTEMS · DECISIONS · SERVICES</text></svg></div></div></section>
+
+<section><div class="label"><span>11</span> All Through Context</div>
+<div class="split"><div><h2>One context layer powers everything</h2><p class="lede">Agents, search, security, support, impact analysis — Savant runs them all through the same context, so every capability compounds the others instead of fragmenting into yet another silo with its own stale copy of the truth.</p><ul class="points"><li><b>Agents</b> act with the full picture, not a prompt-sized slice</li><li><b>Search</b> answers with structure and citations</li><li><b>Security and support</b> reason over the same graph</li><li>Improve context once — every surface gets smarter</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><g stroke="rgba(125,211,252,.28)"><path d="M210 170 90 70M210 170 330 70M210 170 90 270M210 170 330 270"/></g><circle cx="210" cy="170" r="48" stroke="#6ee7c8"/><text x="210" y="166" text-anchor="middle" class="t2">ONE</text><text x="210" y="186" text-anchor="middle" class="tm">CONTEXT</text><g text-anchor="middle"><text x="90" y="66">AGENTS</text><text x="330" y="66">SEARCH</text><text x="90" y="282">SECURITY</text><text x="330" y="282">SUPPORT</text></g><g fill="#7dd3fc"><circle cx="90" cy="86" r="5"/><circle cx="330" cy="86" r="5"/><circle cx="90" cy="254" r="5"/><circle cx="330" cy="254" r="5"/></g></svg></div></div></section>
+
+<section><div class="label"><span>12</span> Savant Server Capabilities</div><h2>The server behind the agents</h2>
+<p class="lede">Savant Server is where context becomes capability. Context, Knowledge, Abilities, Workspaces and Notes are all exposed through MCP — five servers (workspace, abilities, context, knowledge, reminders) offering roughly 76 tools any agent can call, governed and cited. Background jobs keep it fresh, extend it, and even let it think. Olympus sits above it as the admin and control dashboard — the Sanctum control plane where operators govern agents, tools, permissions and policy, and where agent pipelines run under Savant Server and Olympus.</p>
+<div class="visual"><svg viewBox="0 0 880 320" fill="none"><g stroke="rgba(125,211,252,.22)"><path d="M440 160 140 60M440 160 140 260M440 160 740 60M440 160 740 260M440 160 440 36"/></g><circle cx="440" cy="160" r="78" stroke="rgba(110,231,200,.55)"/><circle cx="440" cy="160" r="56" stroke="rgba(167,139,250,.45)" class="pulse"/><text x="440" y="152" text-anchor="middle" class="t2">SAVANT SERVER</text><text x="440" y="172" text-anchor="middle" class="tm">~76 MCP TOOLS</text><g fill="#0b0f18" stroke="rgba(255,255,255,.22)"><rect x="40" y="38" width="200" height="46" rx="23"/><rect x="40" y="237" width="200" height="46" rx="23"/><rect x="640" y="38" width="200" height="46" rx="23"/><rect x="640" y="237" width="200" height="46" rx="23"/><rect x="340" y="12" width="200" height="46" rx="23"/></g><g text-anchor="middle"><text x="140" y="66">WORKSPACE</text><text x="140" y="265">ABILITIES</text><text x="740" y="66">CONTEXT</text><text x="740" y="265">KNOWLEDGE</text><text x="440" y="40">REMINDERS · NOTES</text></g></svg></div>
 <div class="grid">
-<div class="card"><div class="num">01</div><h3>Agentic coding pipelines</h3><p>Colosseum claims tasks into isolated git worktrees; provider agents — Claude, Codex, Copilot, Gemini, agy — work under fail-closed validation, open merge requests, attempt bounded repair, and escalate to human review.</p></div>
-<div class="card"><div class="num">02</div><h3>Enterprise AI governance</h3><p>A model-agnostic control plane. Sanctum is the single control plane for workspace governance, with citation fact-gating: zero citations = zero output.</p></div>
-<div class="card"><div class="num">03</div><h3>Context Knowledge Graph</h3><p>AST-deterministic code intelligence and GraphRAG — entities and relationships extracted from real code, retrieved with grounding.</p></div>
-<div class="card"><div class="num">04</div><h3>MCP tool surface</h3><p>Five MCP servers — workspace, abilities, context, knowledge, reminders — exposing ~76 tools. Every project API listed, analyzed, and available in MCP.</p></div>
-<div class="card"><div class="num">05</div><h3>Security</h3><p>Endpoint scanning plus agent vulnerability testing on MCP-exposed APIs — continuous pen testing, not annual audits.</p></div>
-<div class="card"><div class="num">06</div><h3>Cross-repo dependencies</h3><p>A dependency graph across every repo: who calls whom, shared APIs and libraries, and the blast radius of any change.</p></div>
-<div class="card"><div class="num">07</div><h3>Institutional knowledge</h3><p>Decisions and context preserved in the graph, flowing from isolated workspaces to global knowledge — survives turnover.</p></div>
-<div class="card"><div class="num">08</div><h3>Skill Builder / Skill System</h3><p>Versioned, verified skills composed into agents, with Tool Belt plugins carrying capability where it is needed.</p></div>
-<div class="card"><div class="num">09</div><h3>Provider gateway</h3><p>Failover and racing across AI providers, model arena benchmarking, and local-first privacy — the best model for each job, provably.</p></div>
-<div class="card"><div class="num">10</div><h3>Delivery / PM</h3><p>Forge squad capacity, sprint planning, PRD authoring, the Athena copilot, and story grooming — all through MCP.</p></div>
-<div class="card"><div class="num">11</div><h3>Multi-agent orchestration</h3><p>Pipeline DAGs, personas and abilities resolution, and work-package execution across coordinated agents.</p></div>
-<div class="card"><div class="num">12</div><h3>Local-first privacy</h3><p>Runs on your machine, through your CLIs. No keys held, no code shipped away — your system stays yours.</p></div>
+<div class="card"><div class="num">MCP SURFACE</div><h3>Everything, through MCP</h3><p>Context, Knowledge, Abilities, Workspaces and Notes exposed as MCP servers — workspace, abilities, context, knowledge and reminders — about 76 tools, one governed interface for every agent and model.</p></div>
+<div class="card"><div class="num">RETRIEVAL</div><h3>Vector RAG on code</h3><p>Embeddings with pgvector meet AST-deterministic code intelligence: semantic recall grounded in exact structure, so retrieval is both broad and provably on-target.</p></div>
+<div class="card"><div class="num">JOBS</div><h3>Jobs to get the latest</h3><p>Scheduled ingestion and sync jobs continuously pull the latest code, docs and context — agents never reason over last quarter’s architecture.</p></div>
+<div class="card"><div class="num">JOBS</div><h3>Continuous reindex</h3><p>Reindexing keeps graph and vectors fresh as code changes, so citations point at the code you actually run today.</p></div>
+<div class="card"><div class="num">JOBS</div><h3>Endpoint generation</h3><p>Jobs auto-generate API endpoints from code and projects, analyze storage, and add MCP support for each endpoint — new capability, exposed safely, automatically.</p></div>
+<div class="card"><div class="num">JOBS</div><h3>Jobs to contemplate</h3><p>Background dreaming and contemplation: graph optimization, contradiction resolution, TTL expiry of stale facts, and insight generation while you sleep.</p></div>
 </div>
-</section>
+<div class="visual"><svg viewBox="0 0 880 190" fill="none"><g stroke="rgba(110,231,200,.4)"><path d="M150 95h110M320 95h110M490 95h110M660 95h70"/></g><g fill="#0b0f18" stroke="rgba(255,255,255,.25)"><rect x="20" y="62" width="130" height="66" rx="16"/><rect x="260" y="62" width="130" height="66" rx="16"/><rect x="430" y="62" width="130" height="66" rx="16"/><rect x="600" y="62" width="130" height="66" rx="16"/></g><g text-anchor="middle"><text x="85" y="90" class="t2">INGEST</text><text x="85" y="110">LATEST</text><text x="325" y="90" class="t2">REINDEX</text><text x="325" y="110">GRAPH+VECTORS</text><text x="495" y="90" class="t2">GENERATE</text><text x="495" y="110">ENDPOINTS+MCP</text><text x="665" y="90" class="tm">CONTEMPLATE</text><text x="665" y="110">INSIGHTS</text></g><path d="M730 128c60 34-560 34-645 6" stroke="rgba(167,139,250,.45)" stroke-dasharray="4 6"/><text x="440" y="182" text-anchor="middle" class="tv">THE LOOP THAT KEEPS CONTEXT ALIVE</text></svg></div>
+<div class="tags"><span class="tag">MCP</span><span class="tag">pgvector</span><span class="tag">Embeddings</span><span class="tag">AST</span><span class="tag">GraphRAG</span><span class="tag">Scheduled jobs</span><span class="tag">Endpoint generation</span><span class="tag">Contemplation</span></div></section>
 
-<section>
-<div class="label"><span>10</span> Agentic accomplishments</div>
-<h2>Built, not promised</h2>
+<section><div class="label"><span>13</span> Support</div>
+<div class="split"><div><h2>Support answers grounded in the system itself</h2><p class="lede">Tickets stall when support has to hunt for context. Savant agents answer support questions grounded in the graph and the code, triage incoming tickets, and trace root cause through service dependencies — cited, not improvised.</p><ul class="points"><li><b>Grounded answers</b> from graph + code, with sources</li><li><b>Ticket triage</b> routed by service, owner and severity</li><li><b>Root cause from dependencies</b> — follow the failing call chain</li><li>Every resolved ticket makes the graph smarter</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><rect x="50" y="56" width="240" height="64" rx="18" stroke="rgba(255,255,255,.28)"/><text x="76" y="94">TICKET · WHY IS IT DOWN?</text><rect x="130" y="170" width="240" height="64" rx="18" stroke="#6ee7c8"/><text x="156" y="200" class="tm">GROUNDED ANSWER</text><text x="156" y="220">ROOT CAUSE · CITED</text><path d="M170 120v28c0 14 40 8 60 22" stroke="rgba(125,211,252,.5)"/><circle cx="340" cy="290" r="7" fill="#6ee7c8" class="pulse"/><text x="300" y="294">RESOLVED</text></svg></div></div></section>
+
+<section><div class="label"><span>14</span> Impacts</div>
+<div class="split rev"><div><h2>Know the blast radius before you deploy</h2><p class="lede">Every change, outage and vulnerability has an impact — Savant computes it. Change impact analysis over the dependency graph shows what breaks, who is affected, and what it costs the business, before the deploy button is pressed.</p><ul class="points"><li><b>Change impact and blast radius</b> across services and contracts</li><li><b>Risk before deploy</b> — scored, cited, reviewable</li><li><b>Business impact</b> of outages and vulnerabilities, in plain terms</li><li>Safer releases, fewer rollbacks, calmer on-call</li></ul></div>
+<div class="visual"><svg viewBox="0 0 420 340" fill="none"><circle cx="210" cy="170" r="34" stroke="#6ee7c8"/><circle cx="210" cy="170" r="74" stroke="rgba(125,211,252,.4)" class="ripple"/><circle cx="210" cy="170" r="114" stroke="rgba(167,139,250,.35)"/><circle cx="210" cy="170" r="150" stroke="rgba(255,255,255,.14)"/><text x="210" y="166" text-anchor="middle" class="t2">CHANGE</text><text x="210" y="186" text-anchor="middle" class="tm">IMPACT</text><g fill="#7dd3fc"><circle cx="284" cy="170" r="5"/><circle cx="140" cy="100" r="5"/><circle cx="320" cy="250" r="5"/></g><g text-anchor="middle"><text x="284" y="150">SERVICES</text><text x="140" y="84">CUSTOMERS</text><text x="320" y="276">REVENUE</text></g></svg></div></div></section>
+
+<section><div class="label"><span>15</span> Use Cases</div><h2>Where Savant pays for itself</h2>
 <div class="rows">
-<div class="row"><i>01</i><div><b>Fail-closed agent pipelines</b><span>Colosseum claims tasks, isolates them in git worktrees, and only ships merge requests that pass validation — with bounded repair and human-review escalation.</span></div></div>
-<div class="row"><i>02</i><div><b>Citation fact-gating</b><span>Sanctum enforces grounded output across workspaces: zero citations = zero output.</span></div></div>
-<div class="row"><i>03</i><div><b>Model-agnostic provider gateway</b><span>Failover and racing across Claude, Codex, Copilot, Gemini, and agy — benchmarked in a model arena.</span></div></div>
-<div class="row"><i>04</i><div><b>Multi-agent orchestration</b><span>Pipeline DAGs, personas and abilities resolution, and work-package execution end to end.</span></div></div>
-</div>
-</section>
+<div class="row"><i>01</i><div><b>Agent fleets you can govern</b><span>Deploy many agents over one context, with permissions, provenance and audit — scale AI without scaling risk.</span></div></div>
+<div class="row"><i>02</i><div><b>Modernization without archaeology</b><span>Map legacy services, dependencies and contracts first; migrate with impact analysis instead of hope.</span></div></div>
+<div class="row"><i>03</i><div><b>Security that sees the whole system</b><span>Endpoint inventory, MCP pen-testing flows and vulnerability impact across the estate.</span></div></div>
+<div class="row"><i>04</i><div><b>Support and onboarding at graph speed</b><span>Grounded answers, triage and root cause for support; institutional knowledge for every new engineer.</span></div></div>
+<div class="row"><i>05</i><div><b>Coverage leadership can manage</b><span>A completeness score for institutional knowledge, with gaps flagged before they become incidents.</span></div></div>
+</div></section>
 
-<section>
-<div class="label"><span>11</span> Focus</div>
-<h2>Where this goes</h2>
-<div class="tags"><span class="tag">Agentic systems</span><span class="tag">Context Knowledge Graphs</span><span class="tag">MCP tooling</span><span class="tag">Endpoint scanning</span><span class="tag">Pen testing</span><span class="tag">Cross-repo dependencies</span><span class="tag">Institutional knowledge</span><span class="tag">AI governance</span><span class="tag">Local-first privacy</span><span class="tag">Developer infrastructure</span></div>
-</section>
+<section><div class="label"><span>16</span> Proof</div><h2>Built, not promised</h2>
+<p class="lede">Savant is two products working as one — Savant Server, the hub, and Olympus, the admin/control dashboard on the Sanctum control plane: a Context Knowledge Graph, five MCP servers with roughly 76 tools, vector RAG over code with pgvector, AST-deterministic intelligence, endpoint generation, and background jobs that ingest, reindex and contemplate. The architecture on this page is the architecture that runs.</p>
+<div class="tags"><span class="tag">Context Knowledge Graph</span><span class="tag">~76 MCP tools</span><span class="tag">Citation fact-gating</span><span class="tag">Microservices mapping</span><span class="tag">Coverage scoring</span><span class="tag">Impact analysis</span><span class="tag">Olympus · Sanctum control plane</span><span class="tag">Local-first</span><span class="tag">Model-agnostic</span></div></section>
 
-<footer><span>Ahmed Shabbir</span><span>Savant</span></footer>
+<section><div class="label"><span>17</span> Why Buy Savant</div>
+<div class="cta"><h2>Put Savant between your agents and production</h2>
+<p class="lede">Every week without context, your agents guess, your experts repeat themselves, and your risk compounds quietly. With Savant, AI work is grounded, cited, governed and measurably improving — across code, services, support and security, all through context.</p>
+<ul class="points"><li>Faster delivery — agents that already understand your system</li><li>Lower risk — citation gating, impact analysis, governance</li><li>Knowledge that compounds — coverage-scored and always fresh</li></ul>
+<p class="lede" style="margin-top:28px">Start the conversation: find <b style="color:var(--ink)">Ahmed Shabbir</b> on <b style="color:var(--mint)">GitHub</b> and <b style="color:var(--mint)">LinkedIn</b>.</p></div></section>
+
+<footer><span>Savant — enterprise AI governance, by Ahmed Shabbir</span><span>Local-first · Model-agnostic · Citation-gated</span></footer>
 </main>
 </body>
 </html>
